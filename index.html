@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Majadu5Games: dark little games you can play in your browser</title>
+<meta name="claude:search" content="Studio website for the indie game studio Majadu5Games. A dark, single-page hub that shows the studio games Mistwatch, Crown &amp; Dagger, Dead Harbor and Vigil Squadron with play links, a video section for the Foreman mascot, an about section and links to X, YouTube and itch.io.">
+<meta name="description" content="Majadu5Games is a small indie studio making moody, story-driven games you can play right in your browser. Mistwatch, Crown & Dagger, Dead Harbor and more.">
+<meta name="theme-color" content="#0E1013">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Majadu5Games">
+<meta property="og:description" content="Dark little games you can play in your browser.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Majadu5Games">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Silkscreen&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1013; --slate:#1B1F24; --slate-2:#232830; --mist:#8A929B; --bone:#E9E4D8;
+  --glow:#D9822B; --glow-deep:#B4621A; --line:rgba(233,228,216,.09);
+  --head:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --pixel:"Silkscreen",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(14,16,19,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+header.nav .logo img{height:34px;width:auto}
+header.nav nav{display:flex;gap:28px}
+header.nav nav a{text-decoration:none;font-family:var(--head);font-weight:500;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mist);transition:color .2s}
+header.nav nav a:hover{color:var(--bone)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:120px 0 110px;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 70% at 85% 30%,rgba(217,130,43,.13),transparent 70%),
+  radial-gradient(50% 60% at 10% 90%,rgba(138,146,155,.10),transparent 70%)}
+.tally{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:420px;opacity:.10;pointer-events:none}
+.fog{position:absolute;left:-20%;right:-20%;bottom:-40px;height:220px;background:radial-gradient(50% 60% at 50% 100%,rgba(138,146,155,.16),transparent 70%);animation:drift 18s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.hero .wrap{position:relative}
+.eyebrow{font-family:var(--pixel);font-size:13px;letter-spacing:.2em;color:var(--glow);text-transform:uppercase}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(42px,6.4vw,84px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 24px;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--glow)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#c9c4b8;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:6px;font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--glow);color:var(--ink)}
+.btn-primary:hover{background:#e8913a}
+.btn-ghost{border:1px solid rgba(233,228,216,.25);color:var(--bone)}
+.btn-ghost:hover{border-color:var(--bone)}
+
+/* section heads */
+section{padding:100px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:44px}
+.sec-head h2{font-family:var(--head);font-weight:700;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.01em;line-height:1.1}
+.sec-head p{color:var(--mist);max-width:44ch}
+
+/* games */
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.game{background:var(--slate);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
+.game:hover{transform:translateY(-4px);border-color:rgba(217,130,43,.4);box-shadow:0 24px 60px -30px rgba(217,130,43,.35)}
+.game .art{position:relative;aspect-ratio:16/9;background:#0b0d10;overflow:hidden}
+.game .art img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.game:hover .art img{transform:scale(1.04)}
+.badge{position:absolute;bottom:14px;right:14px;font-family:var(--pixel);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:4px;background:rgba(14,16,19,.85);border:1px solid var(--line)}
+.badge.live{color:#9fdc8a;border-color:rgba(159,220,138,.35)}
+.badge.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9fdc8a;margin-right:8px;vertical-align:1px;box-shadow:0 0 8px #9fdc8a}
+.badge.soon{color:var(--glow);border-color:rgba(217,130,43,.4)}
+.badge.dev{color:var(--mist)}
+.game .body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+.game h3{font-family:var(--head);font-weight:700;font-size:26px;letter-spacing:.01em}
+.genre{font-size:13px;color:var(--glow);letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin:4px 0 12px}
+.game p{color:#bdb8ad;font-size:16px}
+.game .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
+.game .btn{padding:11px 18px;font-size:13px}
+
+/* foreman */
+.foreman{background:linear-gradient(180deg,var(--ink),#121519 40%,var(--ink));border-block:1px solid var(--line)}
+.foreman .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.quote{font-family:var(--head);font-size:clamp(24px,2.6vw,32px);line-height:1.3;font-weight:500}
+.quote::before{content:"\201C";display:block;font-size:90px;line-height:.6;color:var(--glow);margin-bottom:10px}
+.who{margin-top:20px;color:var(--mist);font-size:15px}
+.who b{color:var(--bone);font-weight:600}
+.video{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b0d10 url(assets/foreman-short.jpg) center/cover;cursor:pointer}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,16,19,.35);transition:background .2s;border:0;color:inherit;font:inherit;cursor:pointer;width:100%}
+.video:hover .play{background:rgba(14,16,19,.15)}
+.play span{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 10px rgba(217,130,43,.18)}
+.play svg{margin-left:6px}
+.video small{position:absolute;left:16px;bottom:14px;font-family:var(--pixel);font-size:11px;letter-spacing:.14em;color:var(--bone);text-transform:uppercase}
+
+/* about */
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.about h2{font-family:var(--head);font-weight:700;font-size:clamp(30px,3.6vw,44px);line-height:1.1;margin-bottom:20px}
+.about p{color:#bdb8ad;margin-bottom:16px}
+.pillars{display:grid;gap:18px}
+.pillar{display:flex;gap:18px;padding:22px 24px;border:1px solid var(--line);border-radius:10px;background:var(--slate)}
+.pillar .n{font-family:var(--pixel);color:var(--glow);font-size:14px;padding-top:3px}
+.pillar h4{font-family:var(--head);font-size:18px;margin-bottom:4px}
+.pillar p{margin:0;font-size:15px;color:var(--mist)}
+
+/* follow */
+.follow{text-align:center;border-top:1px solid var(--line)}
+.follow h2{font-family:var(--head);font-weight:700;font-size:clamp(30px,3.6vw,44px);margin-bottom:12px}
+.follow p{color:var(--mist);margin-bottom:40px}
+.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin-inline:auto}
+.channel{display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 20px;border:1px solid var(--line);border-radius:10px;background:var(--slate);text-decoration:none;transition:border-color .2s,transform .2s}
+.channel:hover{border-color:var(--glow);transform:translateY(-3px)}
+.channel svg{width:34px;height:34px;fill:var(--bone)}
+.channel b{font-family:var(--head);font-size:19px}
+.channel span{font-size:14px;color:var(--mist)}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mist);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:26px;width:auto;opacity:.8}
+
+@media (max-width:860px){
+  header.nav nav{gap:18px}
+  header.nav nav a.hide-sm{display:none}
+  .games,.foreman .grid,.about .grid{grid-template-columns:1fr}
+  .foreman .grid,.about .grid{gap:40px}
+  .channels{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:start}
+  .tally{display:none}
+  .badge{font-size:10px;padding:4px 8px;bottom:10px;right:10px}
+  section{padding:72px 0}
+  .hero{padding:80px 0 76px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Majadu5Games home"><img src="assets/logo.svg" alt="Majadu5Games"></a>
+    <nav>
+      <a href="#games">Games</a>
+      <a href="#foreman" class="hide-sm">Dead Harbor</a>
+      <a href="#about" class="hide-sm">Studio</a>
+      <a href="#follow">Follow</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <svg class="tally" viewBox="0 0 120 104" aria-hidden="true"><g fill="#E9E4D8"><rect x="14" y="4" width="11" height="96" rx="2"/><rect x="40" y="4" width="11" height="96" rx="2"/><rect x="66" y="4" width="11" height="96" rx="2"/><rect x="92" y="4" width="11" height="96" rx="2"/></g><line x1="4" y1="86" x2="116" y2="18" stroke="#D9822B" stroke-width="11" stroke-linecap="round"/></svg>
+    <div class="fog"></div>
+    <div class="wrap">
+      <div class="eyebrow">Indie game studio</div>
+      <h1>Dark little games, <em>one turn</em> at a time.</h1>
+      <p class="lead">Majadu5Games makes moody, story-driven games you can play right in your browser. Foggy harbours, scheming royal courts and lighthouses at the edge of the map. No download, no account, just play.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#games">See the games</a>
+        <a class="btn btn-ghost" href="https://majadu5.itch.io" target="_blank" rel="noopener">Play on itch.io</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Games</h2>
+        <p>All of them free to play in the browser, on desktop and most of them on mobile too.</p>
+      </div>
+      <div class="games">
+
+        <article class="game">
+          <div class="art"><img src="assets/mistwatch.jpg" alt="Mistwatch: a lighthouse beam cutting through the fog" loading="lazy"><span class="badge live">Play now</span></div>
+          <div class="body">
+            <h3>Mistwatch</h3>
+            <div class="genre">Real-time arcade · Roguelite</div>
+            <p>You are the keeper of the North Light. Aim the beam to guide ships home through the fog, sound the foghorn when it all goes wrong, and catch the smugglers who would rather stay in the dark. Short nights, a new upgrade every dawn, and the Foreman on the radio with opinions.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://majadu5.itch.io/mistwatch" target="_blank" rel="noopener">Play free</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="art"><img src="assets/crown-dagger.svg" alt="Crown & Dagger: a golden crown pierced by a dagger" loading="lazy"><span class="badge live">Play now</span></div>
+          <div class="body">
+            <h3>Crown &amp; Dagger</h3>
+            <div class="genre">Turn-based kingdom sim · Court intrigue</div>
+            <p>Rule a small kingdom one season at a time. Balance the treasury, keep the nobles happy and watch your back, because at court every smile hides a knife. A playable prototype that keeps growing with every update.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://majadu5.itch.io/crowndagger" target="_blank" rel="noopener">Play the prototype</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="art"><img src="assets/dead-harbor.svg" alt="Dead Harbor: cranes and warehouses of a harbour town in the fog" loading="lazy"><span class="badge soon">Coming soon</span></div>
+          <div class="body">
+            <h3>Dead Harbor</h3>
+            <div class="genre">Turn-based extraction shooter · Pixel art</div>
+            <p>Saltmere Island is a harbour town swallowed by the fog. Go in, grab what you can and get out alive, one careful turn at a time. Our flagship game, currently in development.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#foreman">Meet the Foreman</a>
+              <a class="btn btn-ghost" href="https://x.com/Majadu5Games" target="_blank" rel="noopener">Follow development</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game">
+          <div class="art"><img src="assets/vigil-squadron.jpg" alt="Vigil Squadron: fighters dogfighting near a carrier in space" loading="lazy"><span class="badge dev">In development</span></div>
+          <div class="body">
+            <h3>Vigil Squadron</h3>
+            <div class="genre">Space combat · Branching campaign</div>
+            <p>Fly with the carrier Concord Vigil as it shields a refugee convoy through a dying star cluster. Top-down dogfights, wingmen with their own stories, and choices that decide who makes it home.</p>
+            <div class="actions">
+              <a class="btn btn-ghost" href="https://x.com/Majadu5Games" target="_blank" rel="noopener">Follow development</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="foreman" class="foreman">
+    <div class="wrap grid">
+      <div>
+        <div class="eyebrow">Dead Harbor</div>
+        <p class="quote" style="margin-top:18px">Rule one: the fog does not care about your plan. Rule two: neither do I.</p>
+        <p class="who"><b>The Foreman</b>, old ship engineer and your guide on Saltmere Island. He has survived the harbour longer than anyone and has a rule for everything.</p>
+        <div class="cta">
+          <a class="btn btn-ghost" href="https://youtu.be/auvPb46H2gI" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+      </div>
+      <div class="video" id="yt">
+        <button class="play" type="button" aria-label="Play: Foreman's rules of survival">
+          <span><svg width="30" height="34" viewBox="0 0 30 34"><path d="M0 0L30 17L0 34Z" fill="#0E1013"/></svg></span>
+        </button>
+        <small>Foreman's rules of survival</small>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap grid">
+      <div>
+        <div class="eyebrow">The studio</div>
+        <h2 style="margin-top:14px">Small studio, long nights.</h2>
+        <p>Majadu5Games is an independent studio building games that you can start in seconds and still think about the next day. We like fog, lamplight, dry humour and hard choices.</p>
+        <p>Everything we make runs in the browser, so you can play on your laptop at home or on your phone on the train. We build in the open: follow along on X and YouTube to see each game take shape.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><span class="n">01</span><div><h4>Play in your browser</h4><p>No downloads, no launchers, no accounts. Click and play.</p></div></div>
+        <div class="pillar"><span class="n">02</span><div><h4>Every move counts</h4><p>Turn-based tension, careful decisions and consequences that stick.</p></div></div>
+        <div class="pillar"><span class="n">03</span><div><h4>Worlds with weather</h4><p>Moody places with a story of their own, told through the people living in them.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="follow" class="follow">
+    <div class="wrap">
+      <h2>Follow the studio</h2>
+      <p>New games, devlogs and the Foreman's latest rules, straight from the harbour.</p>
+      <div class="channels">
+        <a class="channel" href="https://x.com/Majadu5Games" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4zm-1.2 17.9h1.9L7.1 4.2H5.1l11.9 16z"/></svg>
+          <b>X</b><span>@Majadu5Games</span>
+        </a>
+        <a class="channel" href="https://www.youtube.com/@Majadu5Games" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <b>YouTube</b><span>Shorts and trailers</span>
+        </a>
+        <a class="channel" href="https://majadu5.itch.io" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.1 1.6C2.1 2.2.1 4.5 0 5.1v1c0 1.3 1.2 2.4 2.3 2.4 1.3 0 2.4-1.1 2.4-2.4 0 1.3 1.1 2.4 2.4 2.4s2.3-1.1 2.3-2.4c0 1.3 1.1 2.4 2.5 2.4h.1c1.4 0 2.5-1.1 2.5-2.4 0 1.3 1 2.4 2.3 2.4s2.4-1.1 2.4-2.4c0 1.3 1.1 2.4 2.4 2.4 1.1 0 2.3-1.1 2.3-2.4v-1c-.1-.6-2.1-2.9-3.1-3.5-3.1-.1-5.3-.1-8.8-.1S6.2 1.5 3.1 1.6zm6 6.1c-.6 1.1-1.8 1.5-2.6 1.5-.9 0-1.6-.3-2.2-.9C3.8 8.8 3.1 9.1 2.2 9.1h-.2c-.1 1.2-.1 2.4-.1 3.4v1.8c.1 3.8.4 4.9 1.9 5.7 1.6.9 5.7 1.4 8.1 1.4 2.5 0 6.6-.5 8.2-1.4 1.5-.8 1.8-1.9 1.9-5.7v-1.8c0-1-.1-2.2-.2-3.4h-.1c-.9 0-1.6-.3-2.1-.8-.6.6-1.4.9-2.2.9-.9 0-2-.4-2.6-1.5-.7 1.1-1.9 1.5-2.8 1.5s-2.1-.4-2.8-1.5zm-1.8 3.5c.9 0 1.7 0 2.7 1.1.8-.1 1.6-.1 2.5 0 1-1.1 1.8-1.1 2.7-1.1.4 0 2.2 0 3.4 3.5l1.3 4.9c1 3.6-.3 3.7-1.9 3.7-2.4-.1-3.7-1.8-3.7-3.5-1.3.2-2.9.3-4.3 0 0 1.7-1.3 3.4-3.7 3.5-1.6 0-2.9-.1-1.9-3.7l1.3-4.9c1.2-3.5 3-3.5 3.6-3.5zm4.7 2.9s-2.5 2.3-3 3.2l1.7-.1v1.4h2.7v-1.4l1.7.1c-.4-.9-3-3.2-3-3.2z"/></svg>
+          <b>itch.io</b><span>majadu5.itch.io</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.svg" alt="Majadu5Games">
+    <span>&copy; <span id="yr">2026</span> Majadu5Games. Made in the fog.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+// Load the YouTube player only when someone clicks play (faster page, no tracking before that).
+document.querySelector('#yt .play').addEventListener('click',function(){
+  var box=document.getElementById('yt');
+  box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/auvPb46H2gI?autoplay=1&rel=0" title="Foreman\'s rules of survival" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+});
+</script>
+</body>
+</html>
