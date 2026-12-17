@@ -86,6 +86,16 @@ section{padding:100px 0}
 .game .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
 .game .btn{padding:11px 18px;font-size:13px}
 
+/* news */
+.news{padding-top:0}
+.news-list{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.news .item{padding:24px;border:1px solid var(--line);border-left:3px solid var(--glow);border-radius:10px;background:var(--slate)}
+.news .tag{font-family:var(--pixel);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--glow)}
+.news h3{font-family:var(--head);font-size:19px;margin:10px 0 8px;line-height:1.25}
+.news p{color:var(--mist);font-size:15px}
+.news a{color:var(--bone)}
+@media (max-width:1100px){.news-list{grid-template-columns:repeat(2,1fr)}}
+
 /* foreman */
 .foreman{background:linear-gradient(180deg,var(--ink),#121519 40%,var(--ink));border-block:1px solid var(--line)}
 .foreman .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
@@ -129,7 +139,7 @@ footer img{height:26px;width:auto;opacity:.8}
 @media (max-width:860px){
   header.nav nav{gap:18px}
   header.nav nav a.hide-sm{display:none}
-  .games,.foreman .grid,.about .grid{grid-template-columns:1fr}
+  .games,.foreman .grid,.about .grid,.news-list{grid-template-columns:1fr}
   .foreman .grid,.about .grid{gap:40px}
   .channels{grid-template-columns:1fr}
   .sec-head{flex-direction:column;align-items:start}
@@ -148,6 +158,7 @@ footer img{height:26px;width:auto;opacity:.8}
     <a class="logo" href="#top" aria-label="Majadu5Games home"><img src="logo.svg" alt="Majadu5Games"></a>
     <nav>
       <a href="#games">Games</a>
+      <a href="#news">News</a>
       <a href="#foreman" class="hide-sm">Dead Harbor</a>
       <a href="#about" class="hide-sm">Studio</a>
       <a href="#follow">Follow</a>
@@ -179,11 +190,11 @@ footer img{height:26px;width:auto;opacity:.8}
       <div class="games">
 
         <article class="game">
-          <div class="art"><img src="mistwatch.jpg" alt="Mistwatch: a lighthouse beam cutting through the fog" loading="lazy"><span class="badge live">Play now</span></div>
+          <div class="art"><img src="mistwatch.jpg" alt="Mistwatch: a lighthouse beam cutting through the fog" loading="lazy"><span class="badge live">v0.1 out now</span></div>
           <div class="body">
             <h3>Mistwatch</h3>
             <div class="genre">Real-time arcade · Roguelite</div>
-            <p>You are the keeper of the North Light. Aim the beam to guide ships home through the fog, sound the foghorn when it all goes wrong, and catch the smugglers who would rather stay in the dark. Short nights, a new upgrade every dawn, and the Foreman on the radio with opinions.</p>
+            <p>You are the keeper of the North Light. Aim the beam to guide ships home through the fog, sound the foghorn when it all goes wrong, and catch the smugglers who would rather stay in the dark. Short nights, a new upgrade every dawn, and the Foreman on the radio with opinions. Update v0.1, The First Night, adds a guided tutorial night, new pixel art and its own music.</p>
             <div class="actions">
               <a class="btn btn-primary" href="https://majadu5.itch.io/mistwatch" target="_blank" rel="noopener">Play free</a>
             </div>
@@ -195,7 +206,7 @@ footer img{height:26px;width:auto;opacity:.8}
           <div class="body">
             <h3>Crown &amp; Dagger</h3>
             <div class="genre">Turn-based kingdom sim · Court intrigue</div>
-            <p>Rule a small kingdom one season at a time. Balance the treasury, keep the nobles happy and watch your back, because at court every smile hides a knife. Out now on itch.io at version 1.1.1, with balance updates, new content and more replayability on the way.</p>
+            <p>Rule a small kingdom one season at a time. Balance the treasury, keep the nobles happy and watch your back, because at court every smile hides a knife. Survive until the Great Enemy marches on turn 30, chase a chain of nine royal goals, and earn one of three endings. Version 1.1.1 is out now, with balance, new content and more replayability on the way.</p>
             <div class="actions">
               <a class="btn btn-primary" href="https://majadu5.itch.io/crowndagger" target="_blank" rel="noopener">Play free</a>
             </div>
@@ -203,24 +214,24 @@ footer img{height:26px;width:auto;opacity:.8}
         </article>
 
         <article class="game">
-          <div class="art"><img src="dead-harbor.svg" alt="Dead Harbor: cranes and warehouses of a harbour town in the fog" loading="lazy"><span class="badge soon">Coming soon</span></div>
+          <div class="art"><img src="dead-harbor.svg" alt="Dead Harbor: cranes and warehouses of a harbour town in the fog" loading="lazy"><span class="badge soon">In development</span></div>
           <div class="body">
             <h3>Dead Harbor</h3>
             <div class="genre">Turn-based extraction shooter · Pixel art</div>
-            <p>Saltmere Island is a harbour town swallowed by the fog. Go in, grab what you can and get out alive, one careful turn at a time. Our flagship game, in development: the first phase is done and the Foreman already talks you through the docks.</p>
+            <p>Saltmere Island is a harbour town swallowed by the fog. Go in, grab what you can and get out alive, one careful turn at a time. Our flagship game. New in devlog 04: a raid map with five locations, each with its own enemies and loot, real tactics with cover, sneaking and reloading, and the Foreman's own office behind the hideout door.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="#foreman">Meet the Foreman</a>
-              <a class="btn btn-ghost" href="https://x.com/Majadu5Games" target="_blank" rel="noopener">Follow development</a>
-            </div>
+              <a class="btn btn-primary" href="https://youtu.be/r-EodD2_nog" target="_blank" rel="noopener">Watch devlog 04</a>
+              <a class="btn btn-ghost" href="#foreman">Meet the Foreman</a>
+              </div>
           </div>
         </article>
 
         <article class="game">
-          <div class="art"><img src="vigil-squadron.jpg" alt="Vigil Squadron: fighters dogfighting near a carrier in space" loading="lazy"><span class="badge dev">In development</span></div>
+          <div class="art"><img src="vigil-squadron.jpg" alt="Vigil Squadron: a fighter attacks the Choir, a giant alien hive ship" loading="lazy"><span class="badge soon">Prototype 0.5</span></div>
           <div class="body">
             <h3>Vigil Squadron</h3>
             <div class="genre">Space combat · Branching campaign</div>
-            <p>Fly with the carrier Concord Vigil as it shields a refugee convoy through a dying star cluster. Top-down dogfights, wingmen with their own stories, and choices that decide who makes it home.</p>
+            <p>Fly with the carrier Concord Vigil as it shields a refugee convoy through a dying star cluster. You are the new Wing Leader. Top-down dogfights, wingmen with their own stories, and choices that decide who makes it out. Free prototype 0.5: four missions on a travel map, the mining station Cobble Depot, Easy, Normal and Hard, and an ending that changes with your choices. Coming soon to itch.io.</p>
             <div class="actions">
               <a class="btn btn-ghost" href="https://x.com/Majadu5Games" target="_blank" rel="noopener">Follow development</a>
             </div>
@@ -231,11 +242,26 @@ footer img{height:26px;width:auto;opacity:.8}
     </div>
   </section>
 
+  <section id="news" class="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Latest news</h2>
+        <p>What changed in the harbour, the court, the lighthouse and the stars this month.</p>
+      </div>
+      <div class="news-list">
+        <article class="item"><span class="tag">Vigil Squadron</span><h3>Prototype 0.5 is ready</h3><p>Lead the squadron as the new Wing Leader through four missions, a travel map and a stop at Cobble Depot. Pick Easy, Normal or Hard. Free, coming soon to itch.io.</p></article>
+        <article class="item"><span class="tag">Dead Harbor</span><h3>Devlog 04: raids get tactical</h3><p>Five raid locations, cover, sneaking and reloading, plus the Foreman's office. <a href="https://youtu.be/r-EodD2_nog" target="_blank" rel="noopener">Watch on YouTube</a></p></article>
+        <article class="item"><span class="tag">Mistwatch</span><h3>v0.1: The First Night</h3><p>A tutorial night, fresh pixel art and new music. <a href="https://majadu5.itch.io/mistwatch" target="_blank" rel="noopener">Play on itch.io</a></p></article>
+        <article class="item"><span class="tag">Crown &amp; Dagger</span><h3>v1.1.1: goals worth chasing</h3><p>A chain of nine goals with rewards, the Great Enemy on turn 30 and three endings. <a href="https://majadu5.itch.io/crowndagger" target="_blank" rel="noopener">Play on itch.io</a></p></article>
+      </div>
+    </div>
+  </section>
+
   <section id="foreman" class="foreman">
     <div class="wrap grid">
       <div>
         <div class="eyebrow">Dead Harbor</div>
-        <p class="quote" style="margin-top:18px">Rule one: the fog does not care about your plan. Rule two: neither do I.</p>
+        <p class="quote" style="margin-top:18px">Nobody knows what is in fog. I know. Is fog.</p>
         <p class="who"><b>The Foreman</b>, old ship engineer and your guide on Saltmere Island. He has survived the harbour longer than anyone and has a rule for everything.</p>
         <div class="cta">
           <a class="btn btn-ghost" href="https://youtu.be/auvPb46H2gI" target="_blank" rel="noopener">Watch on YouTube</a>
