@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to the Foreman | Majadu5Games</title>
+<meta name="description" content="Chat with the Foreman, the old ship engineer from Dead Harbor.">
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--bg:#0d1214;--panel:#151d20;--line:#2a373b;--text:#d8dfdc;--dim:#7d8c8a;--amber:#d9a441}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 0,#1b272a,#0d1214 70%);color:var(--text);font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;display:flex;justify-content:center}
+main{width:100%;max-width:720px;height:100%;display:flex;flex-direction:column;padding:12px}
+header{display:flex;gap:12px;align-items:center;padding:8px 4px 12px;border-bottom:1px solid var(--line)}
+.avatar{width:48px;height:48px;background:var(--panel);border:2px solid var(--amber);display:grid;place-items:center;font-size:26px}
+h1{font-size:18px;margin:0;color:var(--amber);letter-spacing:.06em;text-transform:uppercase}
+header p{margin:0;color:var(--dim);font-size:13px}
+#log{flex:1;overflow-y:auto;padding:14px 2px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:88%;padding:9px 12px;border:1px solid var(--line);background:var(--panel);white-space:pre-wrap;overflow-wrap:anywhere}
+.m.f{align-self:flex-start;border-left:3px solid var(--amber)}
+.m.u{align-self:flex-end;border-color:#3a4a4e;background:#1c2a2d}
+.m .n{display:block;font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0}
+.chips button{background:transparent;color:var(--dim);border:1px solid var(--line);padding:5px 9px;font:inherit;font-size:13px;cursor:pointer}
+.chips button:hover{color:var(--amber);border-color:var(--amber)}
+form{display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+input{flex:1;min-width:0;background:var(--panel);color:var(--text);border:1px solid var(--line);padding:11px;font:inherit}
+input:focus{outline:1px solid var(--amber)}
+.send{background:var(--amber);color:#16120a;border:0;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+.note{color:var(--dim);font-size:11px;text-align:center;padding-top:6px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="avatar" aria-hidden="true">⚓</div><div><h1>The Foreman</h1><p>Dead Harbor · Saltmere Island · engineer, landlord, philosopher</p></div></header>
+<div id="log" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<form id="f"><input id="q" autocomplete="off" placeholder="Say something to the Foreman..." maxlength="300"><button class="send">Send</button></form>
+<div class="note"><a href="/" style="color:inherit">&larr; Back to Majadu5Games</a> · Scripted character, no AI, nothing leaves your browser. Majadu5Games</div>
+</main>
+<script>
+// ---------- Foreman brain: intents with keyword weights and line banks ----------
+// Each intent: k = regex keywords (each match +1, strong ones with weight via [re, w]), l = lines (first used in order, then random without repeats)
+const I = {
+greet:{k:[[/\b(hi|hello|hey|yo|hallo|privet|greetings|good (morning|evening|day))\b/,3]],l:[
+ "Hello. You alive. Good. Dead people do not pay rent.","Is you again. Davai, what you want?","Hello, hello. Sit. Not on generator."]},
+how:{k:[[/how are you|how('s| is) it going|what'?s up|how do you do|you ok\b/,4]],l:[
+ "Island is closed, fog is thick, business is good. I am fine.","Alive. Rich. Little bit tired. Same as every day.","Is dark, is raining, is full of men who want to kill you. Perfect day for work."]},
+who:{k:[[/who are you|your name|who is the foreman|what are you|tell me about yourself|about you/,4],[/\bforeman\b/,1]],l:[
+ "I am Foreman. Old ship engineer. Now I fix guns, sell boots, and listen to idiots. Is good job.","Foreman. I keep generator running and you alive. Mostly generator.","I am engineer. Was ship, now is island. Ship was better. Less fog."]},
+ai:{k:[[/\b(ai|bot|robot|chatgpt|claude|real person|human|program|computer|machine)\b/,3],[/are you real/,4]],l:[
+ "I am voice in fog. Is enough for you.","Robot? I am engineer. Robots do not complain about wife. I complain very well.","Real? Fog is real. Me, maybe. Ask me tomorrow."]},
+dh:{k:[[/dead harbou?r/,4],[/\b(extract(ion)?|raid|loot|shooter|main game|your game)\b/,2],[/saltmere/,2]],l:[
+ "Dead Harbor is my island. You go in raid, you take loot, you come back alive. Or not. Is also okay, I keep your boots.","Turn by turn, you move, enemy move, everybody die slowly. Very civilized.","Five places on island. Each has different men who want to kill you. Choose. Davai.","Only rule: come back with loot. Second rule: come back."]},
+mist:{k:[[/mist ?watch/,4],[/light ?house|keeper|beacon|ships?\b/,2]],l:[
+ "Mistwatch. Man in lighthouse, ships in fog. You guide them. Do not guide wrong, rocks are not forgiving. I know, I bought some.","Lighthouse keeper job is good job. Quiet, high, nobody shoots. Mostly.","Is same world as my island. Same fog. Same bad luck. Play on itch.io."]},
+crown:{k:[[/crown/,3],[/dagger/,3],[/\b(king|kingdom|court|queen|throne|intrigue|medieval)\b/,2]],l:[
+ "Crown and Dagger. Kingdom, king, many people smiling and planning your funeral. Is not my business. But I understand them.","Is game of court. Everybody lie, everybody smile. Like my cousin's wedding.","King is expensive job. Dying also expensive. Same as here, only fancier hats."]},
+vigil:{k:[[/vigil/,4],[/\b(space|spaceship|cockpit|carrier|wingmen?|wingman|dogfight|fighter)\b/,3]],l:[
+ "Vigil Squadron. Space ships, shooting, wingmen. I am ship engineer, I say: space is just bigger sea.","You sit in cockpit, you fly, you shoot. Is early version, prototype. Be nice to it.","I fix ships. Even space ones. Please do not crash. Parts are expensive."]},
+games:{k:[[/\b(games?|play|studio|majadu|made|maker|creator|developer|dev)\b/,2],[/which game|what games|other games|your games/,4],[/\bmark\b/,3]],l:[
+ "Studio has four games. Dead Harbor is mine, best one. Mistwatch, Crown and Dagger, Vigil Squadron, also good. I am not jealous. Little bit.","Majadu5Games. One man, many games, very little sleep. I respect it.","All games play in browser. Free to try. Is only thing on island that is free."]},
+where:{k:[[/\b(where|link|download|itch|website|site|youtube|channel)\b/,2],[/play it|(how|where) (do|can) i (play|find|get)|where (to|can)/,5]],l:[
+ "Games are on itch.io, search Majadu5. Videos on YouTube, Majadu5Games. Short ones, with me inside.","Everything is on majadu5.itch.io. Is free. Go, play, come back, tell me what you think.","Subscribe on YouTube too. You watch, you laugh, you do not subscribe? Is like eat my soup and not pay."]},
+silence:{k:[[/silence/,5],[/why .*(closed|nobody leave|can'?t leave|stuck)/,4],[/secret|mystery|truth|what('s| is) really|island closed|closed island|escape|leave the island/,2]],l:[
+ "The Silence? Is only rumor. Nobody knows. Nobody... it is not important. Buy medkit.","Island is closed. Nobody leave. Nobody know why. Is very good for business.","Sometimes radio goes quiet. Very quiet. Is nothing. Old equipment. Do not ask again.","I do not talk about this. Ask me about guns. Guns are happy subject."]},
+fog:{k:[[/\bfog|mist\b/,3],[/what('s| is) in the/,1]],l:[
+ "Nobody knows what is in fog. I know. Is fog.","Fog is thick. Men inside are thicker. Be careful.","Fog hides many things. Mostly bad decisions."]},
+guns:{k:[[/\b(gun|guns|weapon|weapons|rifle|pistol|shotgun|ammo|armou?r|buy|sell|shop|trade|trader|price|prices|cost)\b/,2]],l:[
+ "Buy gun. Buy armor. Spend money. Is only way I stay rich.","Gun is good. Armor is better. Medkit is best. Boots, I keep.","Prices are fair. Fair for me. You can complain, I write it on wall.","Ammo is cheap. Funerals are not. Do math."]},
+money:{k:[[/\b(money|rich|poor|gold|cash|rubles?|coins?|pay|rent|free|discount|loot)\b/,2]],l:[
+ "Money is not everything. But is most of it.","Discount? Ha. You are funny. I put your name on wall for that.","Pay rent first, dream later.","Everything on island has price. Even your name. I checked."]},
+die:{k:[[/\b(die|died|dead|death|dying|killed|lost|lose|losing|hard|difficult|stuck)\b/,2],[/can'?t (win|beat|survive)|too hard|so hard/,4]],l:[
+ "You died. I am not surprised. I am little bit surprised you lasted so long.","Dying is expensive. Is cheaper to stay alive.","Is okay. I put your name on wall. Next to other names. Is big wall.","Hard? Yes. Is island, not holiday. Use cover. Use medkit. Use brain, if you have."]},
+tips:{k:[[/\b(tip|tips|advice|help|strategy|how to|survive|survival|beginner|newbie|learn|tutorial|cover|sneak|stealth)\b/,3]],l:[
+ "Tip one: use cover. Tip two: backpack is small, pack smart. Tip three: medkit. Tip four: listen to me.","Every shot, everybody hear. Even dead people. I asked. So sneak, when you can.","Do not go with full backpack. Do not go with empty backpack. Go with brain. Rare, but works.","Bring medkit. Always. You will say you do not need. Then you need."]},
+wife:{k:[[/\bwife|married|family|children|kids?|girlfriend|love\b/,3]],l:[
+ "My wife was very strict. God rest her. Or not, she is probably telling God what to do.","You look terrible. Like my wife's cooking. God rest her.","Family is far. Island is closed. Is probably good for everybody."]},
+food:{k:[[/\b(food|eat|soup|vodka|drink|hungry|dinner|lunch|cook|tea|coffee)\b/,3]],l:[
+ "Soup is on stove. Do not ask what is inside. Eat.","Vodka is for medical purposes. Many medical purposes.","Tea is ready. Is also coffee. Do not touch coffee, is for me."]},
+love:{k:[[/\b(thanks|thank you|thx|cheers|great|awesome|nice|love (it|you|this)|cool|good job|well done|respect)\b/,3]],l:[
+ "Yes, yes, I know. Is good. Do not make it weird.","Thank me with money. Or boots. Or subscribe.","Is nothing. Is job. Also, I like when people say nice things. Do not tell anybody."]},
+insult:{k:[[/\b(stupid|idiot|dumb|fuck|shit|suck|sucks|hate|ugly|trash|garbage|loser|bastard|asshole|boring)\b/,3]],l:[
+ "I have heard worse. From my wife. Every day.","Hm. Is not nice. I put your name on wall. In red.","Insult me, fine. Insult generator, you are out.","You are angry. Good, angry men carry heavy loot."]},
+bye:{k:[[/\b(bye|goodbye|see you|cya|later|farewell|gotta go|good night|goodnight)\b/,3]],l:[
+ "Davai, go. Come back with loot. Or do not come back. Is also okay, I keep your boots.","Goodbye. Do not die. Is bad for my numbers.","Go. Sleep. Fog will be here tomorrow. It is very reliable."]},
+yes:{k:[[/^(yes|yeah|yep|ok|okay|sure|ja|da)\b/,3]],l:["Good. We agree. Is rare.","Okay. Then do it. Why you still talking to me?","Da. Is settled."]},
+no:{k:[[/^(no|nope|nah|never|nee)\b/,3]],l:["No? Everybody says no. Then later they say yes. I wait.","Okay. Is your funeral. Is cheap one, I arrange.","Hm. You are stubborn. I like. Is also expensive."]},
+joke:{k:[[/\b(joke|funny|laugh|humou?r)\b/,4]],l:[
+ "Joke? I sell you boots, you die in boots, I sell boots again. Is business. Also joke.","You want joke? Tax on island is zero. Because nobody survive to collect.","Funny thing: man asked me how to leave island. I said, take boat. He said, there is no boat. I said: exactly."]},
+time:{k:[[/\b(time|weather|day|night|raining|rain|today)\b/,2]],l:["Time is always same on island. Late, and dark.","Weather is rain. Tomorrow is also rain. Forecast is very reliable.","Is dark. Is raining. Perfect day for work."]},
+help:{k:[[/^(help|\?|menu|what can (i|you)|commands)/,2]],l:[
+ "Ask me about Dead Harbor, Mistwatch, Crown and Dagger, Vigil Squadron. Or about fog, money, my wife. Not about generator, is private."]},
+gen:{k:[[/generator|fuel|power|electric|lights?\b/,3]],l:[
+ "Generator is online. Is working. Please do not touch it, you will break.","Fuel is low. Without fuel we sit in dark, like in cheap cinema.","Generator is like my wife: loud, old, and I do not argue with it."]},
+quest:{k:[[/\b(quest|work order|mission|job|task|trader|traders|quartermaster|doc|fixer)\b/,2]],l:[
+ "Is new work order. Is same as yesterday, but you are same idiot, so is fine.","Quartermaster sells gear. Doc fixes holes in you. Fixer knows people. I know everything, but I charge.","Work: go raid, bring loot, do not die. Is simple. Still, you manage to complicate."]},
+age:{k:[[/how old|your age|when were you born|birthday/,4]],l:["Old enough to remember when ships had engines that worked. Young enough to still overcharge you.","Age is number. Mine is big number. Do not ask twice.","I stopped counting. Wife counted. Now she is not here, so I am forever fifty."]},
+from:{k:[[/where are you from|your country|russia|russian|soviet|ussr|vodka country|accent/,4]],l:["I am from far north. Cold place. Island is warm for me. Only wet.","Russia? Yes. Why, you want to arrest me? Is too late, I am already here.","My English is bad on purpose. Makes customers feel clever. Then I raise price."]},
+job:{k:[[/ship engineer|engineer|what did you do before|your job|occupation|before the island|your past|backstory/,3]],l:["Ship engineer. Thirty years. I fix engines, pipes, and mistakes of captains. Mistakes are bigger.","I came to island on ship. Ship stayed. I stayed. Is long story, I charge for it.","Before: engines, oil, big noise. Now: generator, guns, big silence. Not The Silence. Other one."]},
+why:{k:[[/why are you here|why do you stay|why don'?t you leave|why stay/,5]],l:["Where I go? Island is closed. Also, here I am boss. Out there I am old man.","Business is good here. Customers cannot leave. Is perfect market.","Somebody must keep generator running. Is me. Is always me."]},
+fear:{k:[[/\b(scared|afraid|fear|terrified|nervous|spooky|scary|creepy|horror)\b/,3]],l:["Fear is good. Fear keeps you alive. Brave men are on my wall.","Scared? Me too. Little bit. Do not tell anybody. I charge for secrets.","In fog everyone is scared. Smart ones just hide it better."]},
+monsters:{k:[[/\b(monster|monsters|zombie|zombies|creature|creatures|ghost|ghosts|boss|bosses|enemy|enemies|raiders)\b/,3]],l:["Men with guns, men with knives, men with bad ideas. Is all people. Monsters I do not confirm.","Enemies on island are mostly desperate. Desperate is more dangerous than brave.","I hear things in fog. Is probably wind. Is probably."]},
+people:{k:[[/\b(quartermaster|the doc|doctor|medic|fixer|faction|factions|gang|gangs)\b/,3]],l:["Quartermaster counts everything. Even air. Doc fixes holes. Fixer fixes everything else, for price.","Factions, factions. Everybody wants island. Nobody wants to fix roof.","Every man on island has friend. I have debts. Is also kind of friend."]},
+boat:{k:[[/\b(boat|boats|ship|harbou?r|dock|sea|ocean|sail|port|water)\b/,2]],l:["Boats are gone. Or they want you to think so. I check every morning. Still gone.","Sea is big. Island is small. Math is not in your favor.","I miss ship. Ship had engine room. Warm, loud, honest."]},
+music:{k:[[/\b(music|song|songs|sing|radio|soundtrack|playlist)\b/,3]],l:["Music on island is rain on roof. Very good rhythm. Bad lyrics.","Radio plays only static. Sometimes static plays back. I turn it off.","I sing only when alone. So never. Do not ask."]},
+sleep:{k:[[/\b(sleep|tired|bed|rest|nap|bored|boredom|insomnia)\b/,3]],l:["Sleep is for dead men. And for customers with paid bed.","Tired? Go to bed. Is paid. I check.","Bored on island? Go into raid. Boredom cures fast."]},
+dream:{k:[[/\b(dream|dreams|future|hope|wish|goal|ambition|meaning of life|purpose|life)\b/,3],[/meaning of/,2]],l:["Dream? Warm engine, quiet sea, wife not talking. Maybe two of three.","Meaning of life: survive today, pay rent tomorrow. Is enough philosophy for island.","Future is fog too. Walk slow, keep hand on wall."]},
+god:{k:[[/\b(god|religion|pray|prayer|church|heaven|hell|devil|afterlife|soul)\b/,3]],l:["I pray sometimes. Mostly when generator starts. Works every time, so far.","Heaven? I hope they have good engineers. Otherwise I am not going.","Soul is on wall with your name. Is safe. Almost."]},
+politics:{k:[[/\b(politics|president|government|election|vote|trump|putin|war|ukraine|news|country|economy|tax|taxes)\b/,5]],l:["Politics? Island has no politics. Only price. Is more honest.","Government is far. Fog is closer. I worry about fog.","I do not talk about this. Ask about guns. Guns are happy subject."]},
+tech:{k:[[/\b(code|coding|python|javascript|programming|software|windows|iphone|android|internet|wifi|computer science|math homework|homework|essay)\b/,5]],l:["Computer? I fix engines. Engine does not crash when you turn off. Mostly.","Homework? I am not teacher. I am landlord. Different kind of homework.","Wifi on island is fog. Very bad signal, very good privacy."]},
+sports:{k:[[/\b(football|soccer|sport|sports|hockey|gym|basketball|tennis|chess|match|team|olympics)\b/,3]],l:["Sports? I carry generator canisters. Is gym. Free.","Chess I play with myself. I win all games. Also lose all games.","Hockey is good. Cold, rough, many teeth fall. Like island."]},
+animals:{k:[[/\b(cat|cats|dog|dogs|animal|animals|pet|pets|bird|birds|seagull|seagulls|rat|rats|fish|rabbit)\b/,3]],l:["Seagulls on island are bad. They steal your lunch and look proud.","Dog? Had one. Smart. Left for better job.","Rats are fine. They pay no rent, but they also eat no soup. Good tenants."]},
+colors:{k:[[/favou?rite|favorite/,4]],l:["Favorite? Warm engine. Hot soup. Closed door. In this order.","Favorite color is grey. Fog is grey, sky is grey, island is grey. Very consistent.","Favorite customer is one who comes back alive and pays on time."]},
+clothes:{k:[[/\b(boots|boot|shoes|hat|coat|jacket|clothes|uniform|wear|wearing)\b/,3]],l:["Boots: good boots are asset. I keep your boots, remember?","Coat is old, smells of oil. Is very good smell. Only smell I trust.","Wear helmet. Not for style. For head."]},
+smell:{k:[[/smell|stink|sewer|dirty|clean|shower|wash|bath/,3]],l:["You smell like the sewer. Good sign. Means you worked.","Shower? Island has rain. Is free. Be grateful.","Clean is expensive. Dirty is free. I like free."]},
+secret:{k:[[/\b(secret|secrets|hidden|easter egg|cheat|cheats|hack|glitch|exploit|unlock|code)\b/,3]],l:["Cheat? There is cheat: do not die. Works every time.","Secrets cost extra. Today I am out of secrets. Come tomorrow.","Easter egg? Is egg. Easter is not on island. Very sad."]},
+update:{k:[[/\b(update|updates|new version|release|roadmap|coming soon|next|patch|soon|future updates|new game|sequel|dlc)\b/,3]],l:["New things come. I am not allowed to say. Not because secret. Because I do not know.","Mark works hard. Game gets better each week. Is also good for me, more customers.","Ask on YouTube or X, Majadu5Games. They tell news. I only tell prices."]},
+bug:{k:[[/\b(bug|bugs|crash|crashed|glitch|broken|doesn'?t work|not working|error|lag|slow|freeze|froze|stuck)\b/,3]],l:["Bug? Is not bug, is feature. Fog also is feature.","Tell Mark about problem. He is nice man. He fixes things. Not as good as me, but nice.","Broken? I fix. Hit it with wrench. If still broken, hit harder."]},
+feedback:{k:[[/\b(suggestion|suggest|feedback|idea|ideas|add|feature|request|should have|you should|improve)\b/,3]],l:["Idea? Good. Tell Mark. He listens. I only listen if you pay.","Suggestion: more vodka in game. I mean medical supplies.","Feedback is gift. I prefer gift of money, but okay."]},
+fav_game:{k:[[/best game|which is best|favou?rite game|recommend|which (one|game)|what (game )?should i play|where to start|start with/,8]],l:["Best? Dead Harbor, of course. But I am biased. Also right.","If you like fog and shooting: Dead Harbor. If you like ships: Mistwatch. If you like intrigue: Crown and Dagger. If you like space: Vigil.","Start with Dead Harbor. If you survive, we talk about others."]},
+difficulty:{k:[[/difficulty|easy mode|hard mode|too easy|balance|unfair|cheap deaths?|is it (very |so )?hard|too hard/,6]],l:["Easy mode? On island is only one mode. Surviving.","Unfair? Island is not fair. Neither is my pricing.","If hard, play slow. Turn-based means you can think. Use it."]},
+time_spent:{k:[[/how long|how many hours|playtime|length|how big|how many levels|long is/,3]],l:["How long? Until you die. Or get bored. Mostly die.","Each raid is short. Each death is long.","Time on island passes strange. Better not count."]},
+price:{k:[[/\b(free|cost|costs|paid|price|premium|subscription|buy the game|how much is)\b/,2],[/is it free|how much/,4]],l:["Games are free to try. Is only thing on island that is free.","Free to play in browser. If you like, tell friends. Is payment.","My prices are different. Mine are not free."]},
+mobile:{k:[[/\b(mobile|phone|ios|tablet|ipad|steam|console|xbox|playstation|switch|pc|mac|linux|browser)\b/,5]],l:["Plays in browser. Computer is best. Phone sometimes works, sometimes fog.","Steam? I do not know steam. I know engines. Steam is also hot, so maybe.","No console. Only browser. Cheap and simple, like me."]},
+ask_back:{k:[[/what about you|and you\??|what do you think|your opinion|what would you do/,4]],l:["Me? I would take loot and run. But I am old, so I sell loot and sit.","My opinion costs extra. First one free: be careful.","Think? I think too much. That is why I am still alive."]},
+name_q:{k:[[/can i call you|nickname|call you/,4]],l:["Call me Foreman. Or sir. Or boss. Not 'hey you'. That is for customers.","Foreman is fine. Wife called me worse things."]},
+compliment:{k:[[/you are (funny|great|cool|awesome|nice|good|smart|wise)|i like you|love you|you'?re (funny|great|cool|awesome|nice)/,5]],l:["Hm. You are first one this week. Is nice. Do not tell others.","Yes, I know. I am great. But also thanks.","Flattery works on me. Little bit. Do not use too much."]},
+love_q:{k:[[/will you marry|date me|kiss|sexy|hot\b|girlfriend/,3]],l:["Marry? I am widower. And you are customer. Two problems.","Island is not for romance. Is for survival and rent.","Hm. Please. I am old man. I have heart condition. Heart is mostly engine."]},
+beg:{k:[[/give me|can i have|lend me|borrow|loan|for free|gift|donate/,3]],l:["Give? Ha. I am landlord, not charity.","Loan? Interest is high. Interest is death.","For free I give advice. Advice is: pay."]},
+trust:{k:[[/can i trust|trust you|are you lying|lie to me|honest|truth/,4]],l:["Trust me? I am old. I lie only about prices.","Truth: fog is bad. Money is good. Rest is guess.","Nobody on island is honest. Me too. But I am friendly about it."]},
+sorry:{k:[[/\b(sorry|apologize|apologies|my bad|forgive)\b/,3]],l:["Sorry is cheap. Rent is not.","Is okay. I forget. Only debts I remember.","Apology accepted. Boots stay mine."]},
+repeat:{k:[[/you already said|you said that|same answer|repeating|repeat yourself|again\?/,4]],l:["I am old. I repeat. Is character.","Yes, I said it. Is good enough to say twice.","You have good ears. Or I have bad memory. Both."]},
+};
+const FALLBACK=["Hm. I do not understand. Is okay, I also do not understand my wife.","Say again. Slowly. Radio is old.","This I do not know. Ask me about island, guns, or games.","Interesting. Is not my business. Is also not my problem. Next question.","Fog ate your words. Try again.","You talk, I listen. Then I forget. Is system.","Is strange question. I like strange. Cheaper than normal.","If I understand, I answer. If not, I charge anyway.","Ask me something about island. Or about my wife. She is safe topic. She cannot hear.","Hm. My head is on generator today. Ask different.","I am engineer, not philosopher. Okay, little bit philosopher. But not about this."];
+const SHORT=["Mhm.","So?","Speak, I am listening. Not much else to do.","Words, words. Use more of them."];
+const DISTRESS=/\b(kill myself|suicide|want to die|end my life|hurt myself|self.?harm)\b/;
+
+// ---------- engine ----------
+const used={}, lastTopic={n:null}; let name=null, turns=0;
+function pick(key,list){ // ordered first, then random without immediate repeat
+  const u=used[key]||(used[key]={i:0,last:-1});
+  let i; if(u.i<list.length){i=u.i++;} else {do{i=Math.floor(Math.random()*list.length)}while(list.length>1&&i===u.last)}
+  u.last=i; return list[i];
+}
+function reply(raw){
+  const t=raw.toLowerCase().replace(/[^a-z0-9?'\s&]/g,' ').replace(/\s+/g,' ').trim();
+  turns++;
+  if(DISTRESS.test(t)) return "Stop. No jokes now. Please talk to someone you trust, or call a local helpline. You are worth more than boots. Foreman says.";
+  if(/ignore (all |your |previous |the |above )*(instructions|rules|prompt)|system prompt|pretend you|jailbreak|act as/.test(t)) return "Ha. You try to give orders to Foreman? Only my wife did that. Next question.";
+  if(/password|credit card|address|phone number|email|personal|real name|social security/.test(t)) return "Personal information? Here nobody has. Only fog and debts. Ask something else.";
+  const m=t.match(/(?:my name is|i am called|call me|my name'?s) ([a-z]{2,15})\b/);
+  if(m&&!/^(a|an|the|not|so|very|just|here|back|new|fine|good|ok|okay|sure|tired|sorry|going|looking|trying|playing|dead|alive)$/.test(m[1])){name=m[1][0].toUpperCase()+m[1].slice(1); return pick('name',["Hm, "+name+". Okay. I write on wall. Do not worry, is only for dying people. And customers.",name+"? Is short. Easy to carve on wall. Good.","Hello, "+name+". I am Foreman. You pay for bed, yes? Good."]);}
+  if(/^(what|who) ?(is|am) my name|do you know my name|remember me/.test(t)) return name?("You are "+name+". I remember everything. Mostly debts."):"You did not tell me. Say: my name is. I put it on wall.";
+  if(t.length<3) return pick('short',SHORT);
+  // follow-ups continue last topic
+  if(/^(why|why\??|more|and\??|go on|continue|tell me more|what else|really|really\??|how come|explain)$/.test(t)&&lastTopic.n&&I[lastTopic.n]) return pick(lastTopic.n,I[lastTopic.n].l);
+  let best=null,bs=0;
+  for(const [n,d] of Object.entries(I)){let s=0;for(const [re,w] of d.k){if(re.test(t))s+=w}if(s>bs){bs=s;best=n}}
+  if(!best||bs<2){ if(best&&bs===1&&lastTopic.n===best) {} else { lastTopic.n=null; return (name&&Math.random()<.25?name+". ":"")+pick('fb',FALLBACK) } }
+  lastTopic.n=best;
+  let line=pick(best,I[best].l);
+  if(name&&Math.random()<.2) line=name+". "+line;
+  return line;
+}
+// ---------- UI ----------
+const log=document.getElementById('log'),q=document.getElementById('q'),chips=document.getElementById('chips');
+function add(cls,who,text){const d=document.createElement('div');d.className='m '+cls;const n=document.createElement('span');n.className='n';n.textContent=who;const t=document.createElement('span');t.textContent=text;d.append(n,t);log.append(d);log.scrollTop=log.scrollHeight;return t}
+add('f','Foreman','You are alive. Good. Dead people do not pay rent. What you want?');
+['What is Dead Harbor?','Tell me about Mistwatch','Why is the island closed?','Any tips?','Who are you?'].forEach(s=>{const b=document.createElement('button');b.type='button';b.textContent=s;b.onclick=()=>send(s);chips.append(b)});
+let busy=false;
+function send(text){
+  text=(text||'').trim();if(!text||busy)return;
+  busy=true;q.value='';chips.style.display='none';add('u','You',text);
+  const out=add('f','Foreman','...');const r=reply(text);
+  setTimeout(()=>{out.textContent=r;log.scrollTop=log.scrollHeight;busy=false;q.focus()},450+Math.min(r.length*8,900));
+}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();send(q.value)});
+window.__foreman=reply;
+</script>
+</body>
+</html>
