@@ -295,8 +295,8 @@ footer img{height:26px;width:auto;opacity:.8}
   <section id="wishlist" class="wishlist">
     <div class="wrap">
       <div class="wish-box">
-        <!-- Kit form: replace KIT_FORM_ID with the form number. Each game is a Kit custom field (mistwatch, crown_and_dagger, dead_harbor, vigil_squadron) that gets the value "yes". -->
-        <form id="wish-form" action="https://app.kit.com/forms/KIT_FORM_ID/subscriptions" method="post">
+        <!-- Kit form "Wishlist" (number 10368553). Each game is a Kit custom field (mistwatch, crown_and_dagger, dead_harbor, vigil_squadron) that gets the value "yes". -->
+        <form id="wish-form" action="https://app.kit.com/forms/10368553/subscriptions" method="post">
           <fieldset class="picks">
             <legend>Pick your games</legend>
             <label class="pick"><input type="checkbox" name="fields[mistwatch]" value="yes" data-game="mistwatch"><img src="mistwatch.jpg" alt="" loading="lazy"><span>Mistwatch<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg></span></label>
@@ -441,7 +441,6 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     if(!picks.some(function(c){return c.checked})){say('Pick at least one game first.',true);return}
-    if(form.action.indexOf('KIT_FORM_ID')>-1){say('Preview: the form works, but nothing was sent or saved.');return}
     btn.disabled=true;say('Sending...');
     fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
       .then(function(res){return res.json()})
