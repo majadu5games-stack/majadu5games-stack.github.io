@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Majadu5Games: dark little games you can play in your browser</title>
-<meta name="claude:search" content="Studio website for the indie game studio Majadu5Games. A dark, single-page hub that shows the studio games Mistwatch, Crown &amp; Dagger, Dead Harbor and Vigil Squadron with play links, a video section for the Foreman mascot, an about section and links to X, YouTube and itch.io.">
+<meta name="claude:search" content="Studio website for the indie game studio Majadu5Games. A dark, single-page hub that shows the studio games Mistwatch, Crown &amp; Dagger, Dead Harbor and Vigil Squadron with play links, an email wishlist for Dead Harbor, a video section for the Foreman mascot, an about section and links to X, YouTube and itch.io.">
 <meta name="description" content="Majadu5Games is a small indie studio making moody, story-driven games you can play right in your browser. Mistwatch, Crown & Dagger, Dead Harbor and more.">
 <meta name="theme-color" content="#0E1013">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -85,6 +85,29 @@ section{padding:100px 0}
 .game p{color:#bdb8ad;font-size:16px}
 .game .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
 .game .btn{padding:11px 18px;font-size:13px}
+
+/* wishlist */
+.wishlist{padding-top:0;scroll-margin-top:100px}
+.wish-box{display:grid;grid-template-columns:1fr 1.15fr;border:1px solid rgba(217,130,43,.35);border-radius:12px;overflow:hidden;background:var(--slate)}
+.wish-box .art{min-height:300px;background:#0b0d10 url(dead-harbor.svg) center/cover}
+.wish-box .text{padding:44px}
+.wish-box h2{font-family:var(--head);font-weight:700;font-size:clamp(28px,3.2vw,40px);line-height:1.1;letter-spacing:-.01em;margin:12px 0}
+.wish-box p{color:#bdb8ad}
+.wish-form{display:flex;gap:10px;margin:24px 0 14px}
+.wish-form input{flex:1;min-width:0;padding:13px 16px;border-radius:6px;border:1px solid rgba(233,228,216,.25);background:var(--ink);color:var(--bone);font:16px var(--body)}
+.wish-form input::placeholder{color:var(--mist)}
+.wish-form input:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.wish-form button{border:0;cursor:pointer;white-space:nowrap}
+.wish-form button:disabled{opacity:.6;cursor:wait;transform:none}
+.wish-box .fine{font-size:14px;color:var(--mist)}
+.wish-msg{font-weight:600;margin-top:12px}
+.wish-msg:empty{display:none}
+.wish-box .wish-msg{color:var(--bone)}
+.wish-box .wish-msg.err{color:#f0997b}
+.heart{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;flex:none}
+.wished .heart{fill:currentColor}
+@media (max-width:860px){.wish-box{grid-template-columns:1fr}.wish-box .art{min-height:0;aspect-ratio:16/9}.wish-box .text{padding:28px 24px}}
+@media (max-width:520px){.wish-form{flex-direction:column}.wish-form button{justify-content:center}}
 
 /* news */
 .news{padding-top:0}
@@ -230,7 +253,8 @@ footer img{height:26px;width:auto;opacity:.8}
             <div class="genre">Turn-based extraction shooter · Pixel art</div>
             <p>Saltmere Island is a harbour town swallowed by the fog. Go in, grab what you can and get out alive, one careful turn at a time. Our flagship game. New in devlog 04: a raid map with five locations, each with its own enemies and loot, real tactics with cover, sneaking and reloading, and the Foreman's own office behind the hideout door.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="https://youtu.be/r-EodD2_nog" target="_blank" rel="noopener">Watch devlog 04</a>
+              <a class="btn btn-primary" href="#wishlist" data-wish><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg><span>Wishlist</span></a>
+              <a class="btn btn-ghost" href="https://youtu.be/r-EodD2_nog" target="_blank" rel="noopener">Watch devlog 04</a>
               <a class="btn btn-ghost" href="#foreman">Meet the Foreman</a>
               </div>
           </div>
@@ -249,6 +273,26 @@ footer img{height:26px;width:auto;opacity:.8}
           </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <section id="wishlist" class="wishlist">
+    <div class="wrap">
+      <div class="wish-box">
+        <div class="art" role="img" aria-label="Dead Harbor: cranes and warehouses in the fog"></div>
+        <div class="text">
+          <div class="eyebrow">Coming to your browser</div>
+          <h2>Wishlist Dead Harbor</h2>
+          <p>Leave your email and we will let you know the moment you can set foot on Saltmere Island.</p>
+          <!-- Kit form: replace KIT_FORM_ID with the number of the Dead Harbor form in Kit. -->
+          <form class="wish-form" id="wish-form" action="https://app.kit.com/forms/KIT_FORM_ID/subscriptions" method="post">
+            <input type="email" id="wish-email" name="email_address" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
+            <button class="btn btn-primary" type="submit"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg><span>Wishlist</span></button>
+          </form>
+          <p class="wish-msg" id="wish-msg" role="status"></p>
+          <p class="fine">Only emails about Dead Harbor, and you can unsubscribe with one click. Your address is stored by Kit, our email service, and used for nothing else.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -348,6 +392,36 @@ footer img{height:26px;width:auto;opacity:.8}
 
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
+// Wishlist: send the address to Kit without leaving the page. Without JavaScript the form posts normally.
+(function(){
+  var form=document.getElementById('wish-form'),msg=document.getElementById('wish-msg'),
+      btn=form.querySelector('button'),KEY='wishlist-dead-harbor';
+  function say(text,bad){msg.textContent=text;msg.classList.toggle('err',!!bad)}
+  function mark(){
+    document.querySelectorAll('[data-wish]').forEach(function(a){
+      a.classList.add('wished');a.querySelector('span').textContent='Wishlisted';
+    });
+  }
+  function done(text){
+    try{localStorage.setItem(KEY,'1')}catch(e){}
+    mark();form.reset();say(text);
+  }
+  try{if(localStorage.getItem(KEY))mark()}catch(e){}
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(form.action.indexOf('KIT_FORM_ID')>-1){say('Preview: the form works, but nothing was sent or saved.');mark();return}
+    btn.disabled=true;say('Sending...');
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
+      .then(function(res){return res.json()})
+      .then(function(d){
+        btn.disabled=false;
+        if(d.status==='success')done('Almost there. Check your inbox and confirm your email to finish.');
+        else if(d.status==='quarantined'&&/^https:\/\/([a-z0-9-]+\.)*(kit|convertkit)\.com\//.test(d.url||''))location.href=d.url; // Kit wants a quick bot check
+        else say('That did not work. Please check your email address and try again.',true);
+      })
+      .catch(function(){btn.disabled=false;form.submit()}); // blocked or unreadable: let Kit's own page handle it
+  });
+})();
 // Load the YouTube player only when someone clicks play (faster page, no tracking before that).
 document.querySelector('#yt .play').addEventListener('click',function(){
   var box=document.getElementById('yt');
