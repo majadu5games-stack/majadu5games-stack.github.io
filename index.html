@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Majadu5Games: dark little games you can play in your browser</title>
-<meta name="claude:search" content="Studio website for the indie game studio Majadu5Games. A dark, single-page hub that shows the studio games Mistwatch, Crown &amp; Dagger, Dead Harbor and Vigil Squadron with play links, a video section for the Foreman mascot, an about section and links to X, YouTube and itch.io.">
+<meta name="claude:search" content="Studio website for the indie game studio Majadu5Games. A dark, single-page hub that shows the studio games Mistwatch, Crown &amp; Dagger, Dead Harbor and Vigil Squadron with play links, an email wishlist where you pick your games, a video section for the Foreman mascot, an about section and links to X, YouTube and itch.io.">
 <meta name="description" content="Majadu5Games is a small indie studio making moody, story-driven games you can play right in your browser. Mistwatch, Crown & Dagger, Dead Harbor and more.">
 <meta name="theme-color" content="#0E1013">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -85,6 +85,41 @@ section{padding:100px 0}
 .game p{color:#bdb8ad;font-size:16px}
 .game .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
 .game .btn{padding:11px 18px;font-size:13px}
+
+/* wishlist */
+.wishlist{padding-top:0;scroll-margin-top:100px}
+.wish-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid rgba(217,130,43,.35);border-radius:12px;overflow:hidden;background:var(--slate)}
+.wish-box form{display:contents}
+.picks{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:24px;border:0;background:var(--ink);align-content:center}
+.picks legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pick{position:relative;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;transition:border-color .2s}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.pick img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.55;transition:opacity .2s}
+.pick span{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;font-family:var(--head);font-weight:700;font-size:15px;line-height:1.2;color:var(--mist);background:var(--slate)}
+.pick:hover{border-color:rgba(217,130,43,.5)}
+.pick:has(input:checked){border-color:var(--glow)}
+.pick:has(input:checked) img{opacity:1}
+.pick:has(input:checked) span{color:var(--bone)}
+.pick:has(input:checked) .heart{fill:var(--glow);stroke:var(--glow)}
+.pick:has(input:focus-visible){outline:2px solid var(--bone);outline-offset:2px}
+.wish-box .text{padding:44px}
+.wish-box h2{font-family:var(--head);font-weight:700;font-size:clamp(28px,3.2vw,40px);line-height:1.1;letter-spacing:-.01em;margin:12px 0}
+.wish-box p{color:#bdb8ad}
+.wish-row{display:flex;gap:10px;margin:24px 0 14px}
+.wish-row input{flex:1;min-width:0;padding:13px 16px;border-radius:6px;border:1px solid rgba(233,228,216,.25);background:var(--ink);color:var(--bone);font:16px var(--body)}
+.wish-row input::placeholder{color:var(--mist)}
+.wish-row input:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.wish-row button{border:0;cursor:pointer;white-space:nowrap}
+.wish-row button:disabled{opacity:.6;cursor:wait;transform:none}
+.wish-box .fine{font-size:14px;color:var(--mist)}
+.wish-msg{font-weight:600;margin-top:12px}
+.wish-msg:empty{display:none}
+.wish-box .wish-msg{color:var(--bone)}
+.wish-box .wish-msg.err{color:#f0997b}
+.heart{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;flex:none}
+.wished .heart{fill:currentColor}
+@media (max-width:860px){.wish-box{grid-template-columns:minmax(0,1fr)}.picks{padding:16px;gap:10px}.wish-box .text{padding:28px 24px}}
+@media (max-width:520px){.wish-row{flex-direction:column}.wish-row button{justify-content:center}}
 
 /* news */
 .news{padding-top:0}
@@ -207,6 +242,7 @@ footer img{height:26px;width:auto;opacity:.8}
             <p>You are the keeper of the North Light. Aim the beam to guide ships home through the fog, sound the foghorn when it all goes wrong, and catch the smugglers who would rather stay in the dark. Short nights, a new upgrade every dawn, and the Foreman on the radio with opinions. Update v0.1, The First Night, adds a guided tutorial night, new pixel art and its own music.</p>
             <div class="actions">
               <a class="btn btn-primary" href="https://majadu5.itch.io/mistwatch" target="_blank" rel="noopener">Play free</a>
+              <a class="btn btn-ghost" href="#wishlist" data-wish="mistwatch"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg><span>Wishlist</span></a>
             </div>
           </div>
         </article>
@@ -219,6 +255,7 @@ footer img{height:26px;width:auto;opacity:.8}
             <p>Rule a small kingdom one season at a time. Balance the treasury, keep the nobles happy and watch your back, because at court every smile hides a knife. Survive until the Great Enemy marches on turn 30, chase a chain of nine royal goals, and earn one of three endings. Version 1.1.1 is out now, with balance, new content and more replayability on the way.</p>
             <div class="actions">
               <a class="btn btn-primary" href="https://majadu5.itch.io/crowndagger" target="_blank" rel="noopener">Play free</a>
+              <a class="btn btn-ghost" href="#wishlist" data-wish="crown_and_dagger"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg><span>Wishlist</span></a>
             </div>
           </div>
         </article>
@@ -230,7 +267,8 @@ footer img{height:26px;width:auto;opacity:.8}
             <div class="genre">Turn-based extraction shooter · Pixel art</div>
             <p>Saltmere Island is a harbour town swallowed by the fog. Go in, grab what you can and get out alive, one careful turn at a time. Our flagship game. New in devlog 04: a raid map with five locations, each with its own enemies and loot, real tactics with cover, sneaking and reloading, and the Foreman's own office behind the hideout door.</p>
             <div class="actions">
-              <a class="btn btn-primary" href="https://youtu.be/r-EodD2_nog" target="_blank" rel="noopener">Watch devlog 04</a>
+              <a class="btn btn-primary" href="#wishlist" data-wish="dead_harbor"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg><span>Wishlist</span></a>
+              <a class="btn btn-ghost" href="https://youtu.be/r-EodD2_nog" target="_blank" rel="noopener">Watch devlog 04</a>
               <a class="btn btn-ghost" href="#foreman">Meet the Foreman</a>
               </div>
           </div>
@@ -244,11 +282,40 @@ footer img{height:26px;width:auto;opacity:.8}
             <p>Fly with the carrier Concord Vigil as it shields a refugee convoy through a dying star cluster. You are the new Wing Leader. Top-down dogfights, wingmen with their own stories, and choices that decide who makes it out. Free prototype 0.5: four missions on a travel map, the mining station Cobble Depot, Easy, Normal and Hard, and an ending that changes with your choices. Play it free on itch.io.</p>
             <div class="actions">
               <a class="btn btn-primary" href="https://majadu5.itch.io/vigil" target="_blank" rel="noopener">Play free</a>
+              <a class="btn btn-ghost" href="#wishlist" data-wish="vigil_squadron"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg><span>Wishlist</span></a>
               <a class="btn btn-ghost" href="https://x.com/Majadu5Games" target="_blank" rel="noopener">Follow development</a>
             </div>
           </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <section id="wishlist" class="wishlist">
+    <div class="wrap">
+      <div class="wish-box">
+        <!-- Kit form "Wishlist" (number 10368553). Each game is a Kit custom field (mistwatch, crown_and_dagger, dead_harbor, vigil_squadron) that gets the value "yes". -->
+        <form id="wish-form" action="https://app.kit.com/forms/10368553/subscriptions" method="post">
+          <fieldset class="picks">
+            <legend>Pick your games</legend>
+            <label class="pick"><input type="checkbox" name="fields[mistwatch]" value="yes" data-game="mistwatch"><img src="mistwatch.jpg" alt="" loading="lazy"><span>Mistwatch<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg></span></label>
+            <label class="pick"><input type="checkbox" name="fields[crown_and_dagger]" value="yes" data-game="crown_and_dagger"><img src="crown-dagger.svg" alt="" loading="lazy"><span>Crown &amp; Dagger<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg></span></label>
+            <label class="pick"><input type="checkbox" name="fields[dead_harbor]" value="yes" data-game="dead_harbor"><img src="dead-harbor.svg" alt="" loading="lazy"><span>Dead Harbor<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg></span></label>
+            <label class="pick"><input type="checkbox" name="fields[vigil_squadron]" value="yes" data-game="vigil_squadron"><img src="vigil-squadron.jpg" alt="" loading="lazy"><span>Vigil Squadron<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg></span></label>
+          </fieldset>
+          <div class="text">
+            <div class="eyebrow">Wishlist</div>
+            <h2>Pick your games</h2>
+            <p>Choose one or more and leave your email. We will write when a game comes out or gets a big update.</p>
+            <div class="wish-row">
+              <input type="email" id="wish-email" name="email_address" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
+              <button class="btn btn-primary" type="submit"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg><span>Wishlist</span></button>
+            </div>
+            <p class="wish-msg" id="wish-msg" role="status"></p>
+            <p class="fine">Only emails about the games you pick, and you can unsubscribe with one click. Your address is stored by Kit, our email service, and used for nothing else.</p>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -348,6 +415,44 @@ footer img{height:26px;width:auto;opacity:.8}
 
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
+// Wishlist: send the address and picked games to Kit without leaving the page. Without JavaScript the form posts normally.
+(function(){
+  var form=document.getElementById('wish-form'),msg=document.getElementById('wish-msg'),
+      btn=form.querySelector('button'),picks=[].slice.call(form.querySelectorAll('[data-game]')),
+      links=[].slice.call(document.querySelectorAll('[data-wish]')),KEY='wishlist',wished=[];
+  function say(text,bad){msg.textContent=text;msg.classList.toggle('err',!!bad)}
+  function mark(){
+    links.forEach(function(a){
+      if(wished.indexOf(a.dataset.wish)<0)return;
+      a.classList.add('wished');a.querySelector('span').textContent='Wishlisted';
+    });
+  }
+  function done(){
+    picks.forEach(function(c){if(c.checked&&wished.indexOf(c.dataset.game)<0)wished.push(c.dataset.game)});
+    try{localStorage.setItem(KEY,JSON.stringify(wished))}catch(e){}
+    mark();form.reset();say('Almost there. Check your inbox and confirm your email to finish.');
+  }
+  try{wished=JSON.parse(localStorage.getItem(KEY))||[];mark()}catch(e){wished=[]}
+  links.forEach(function(a){
+    a.addEventListener('click',function(){
+      picks.forEach(function(c){if(c.dataset.game===a.dataset.wish)c.checked=true});say('');
+    });
+  });
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!picks.some(function(c){return c.checked})){say('Pick at least one game first.',true);return}
+    btn.disabled=true;say('Sending...');
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
+      .then(function(res){return res.json()})
+      .then(function(d){
+        btn.disabled=false;
+        if(d.status==='success')done();
+        else if(d.status==='quarantined'&&/^https:\/\/([a-z0-9-]+\.)*(kit|convertkit)\.com\//.test(d.url||''))location.href=d.url; // Kit wants a quick bot check
+        else say('That did not work. Please check your email address and try again.',true);
+      })
+      .catch(function(){btn.disabled=false;form.submit()}); // blocked or unreadable: let Kit's own page handle it
+  });
+})();
 // Load the YouTube player only when someone clicks play (faster page, no tracking before that).
 document.querySelector('#yt .play').addEventListener('click',function(){
   var box=document.getElementById('yt');
