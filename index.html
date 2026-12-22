@@ -123,7 +123,7 @@ section{padding:100px 0}
 
 /* news */
 .news{padding-top:0}
-.news-list{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.news-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .news .item{padding:24px;border:1px solid var(--line);border-left:3px solid var(--glow);border-radius:10px;background:var(--slate)}
 .news .tag{font-family:var(--pixel);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--glow)}
 .news h3{font-family:var(--head);font-size:19px;margin:10px 0 8px;line-height:1.25}
@@ -235,13 +235,14 @@ footer img{height:26px;width:auto;opacity:.8}
       <div class="games">
 
         <article class="game">
-          <div class="art"><img src="mistwatch.jpg" alt="Mistwatch: a lighthouse beam cutting through the fog" loading="lazy"><span class="badge live">v0.1 out now</span></div>
+          <div class="art"><img src="mistwatch-3d.jpg" alt="Mistwatch: a sailing ship passes the lighthouse of Saltmere Island at night" loading="lazy"><span class="badge live">v0.3 out now</span></div>
           <div class="body">
             <h3>Mistwatch</h3>
             <div class="genre">Real-time arcade · Roguelite</div>
-            <p>You are the keeper of the North Light. Aim the beam to guide ships home through the fog, sound the foghorn when it all goes wrong, and catch the smugglers who would rather stay in the dark. Short nights, a new upgrade every dawn, and the Foreman on the radio with opinions. Update v0.1, The First Night, adds a guided tutorial night, new pixel art and its own music.</p>
+            <p>You are the keeper of the North Light. Aim the beam to guide ships home through the fog, sound the foghorn when it all goes wrong, and catch the smugglers who would rather stay in the dark. Short nights, a new upgrade every dawn, and the Foreman on the radio with opinions. Version 0.3 moves the whole game to 3D, with rolling seas, a harbour town, and storms, moonlight and spring tides to keep you busy.</p>
             <div class="actions">
               <a class="btn btn-primary" href="https://majadu5.itch.io/mistwatch" target="_blank" rel="noopener" data-goatcounter-click="play-mistwatch-games">Play free</a>
+              <a class="btn btn-ghost" href="https://youtu.be/gaKgwzIAX3U" target="_blank" rel="noopener" data-goatcounter-click="watch-mistwatch-trailer-games">Watch trailer</a>
               <a class="btn btn-ghost" href="#wishlist" data-wish="mistwatch" data-goatcounter-click="wishlist-mistwatch"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg><span>Wishlist</span></a>
             </div>
           </div>
@@ -299,7 +300,7 @@ footer img{height:26px;width:auto;opacity:.8}
         <form id="wish-form" action="https://app.kit.com/forms/10368553/subscriptions" method="post">
           <fieldset class="picks">
             <legend>Pick your games</legend>
-            <label class="pick"><input type="checkbox" name="fields[mistwatch]" value="yes" data-game="mistwatch"><img src="mistwatch.jpg" alt="" loading="lazy"><span>Mistwatch<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg></span></label>
+            <label class="pick"><input type="checkbox" name="fields[mistwatch]" value="yes" data-game="mistwatch"><img src="mistwatch-3d.jpg" alt="" loading="lazy"><span>Mistwatch<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg></span></label>
             <label class="pick"><input type="checkbox" name="fields[crown_and_dagger]" value="yes" data-game="crown_and_dagger"><img src="crown-dagger.svg" alt="" loading="lazy"><span>Crown &amp; Dagger<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg></span></label>
             <label class="pick"><input type="checkbox" name="fields[dead_harbor]" value="yes" data-game="dead_harbor"><img src="dead-harbor.svg" alt="" loading="lazy"><span>Dead Harbor<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg></span></label>
             <label class="pick"><input type="checkbox" name="fields[vigil_squadron]" value="yes" data-game="vigil_squadron"><img src="vigil-squadron.jpg" alt="" loading="lazy"><span>Vigil Squadron<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13z"/></svg></span></label>
@@ -327,10 +328,11 @@ footer img{height:26px;width:auto;opacity:.8}
         <p>What changed in the harbour, the court, the lighthouse and the stars this month.</p>
       </div>
       <div class="news-list">
+        <article class="item"><span class="tag">Mistwatch</span><h3>v0.3: now in 3D</h3><p>The whole game has moved from pixels to 3D: rolling seas, a harbour town, new ships and cinematic scenes. Still free, still in your browser. <a href="https://majadu5.itch.io/mistwatch" target="_blank" rel="noopener" data-goatcounter-click="play-mistwatch-news">Play on itch.io</a> or <a href="https://youtu.be/gaKgwzIAX3U" target="_blank" rel="noopener" data-goatcounter-click="watch-mistwatch-trailer-news">watch the trailer</a></p></article>
+        <article class="item"><span class="tag">Studio</span><h3>Wishlist our games</h3><p>Pick your favourites, leave your email, and we will write when a game comes out or gets a big update. <a href="#wishlist" data-goatcounter-click="wishlist-news">Pick your games</a></p></article>
         <article class="item"><span class="tag">Dead Harbor</span><h3>Talk to the Foreman</h3><p>The Foreman now answers back. Ask him about the games, the fog, his late wife or the price of boots. Free, in your browser. <a href="foreman.html">Start chatting</a></p></article>
         <article class="item"><span class="tag">Vigil Squadron</span><h3>Prototype 0.5 is out</h3><p>Lead the squadron as the new Wing Leader through four missions, a travel map and a stop at Cobble Depot. Pick Easy, Normal or Hard. Free. <a href="https://majadu5.itch.io/vigil" target="_blank" rel="noopener" data-goatcounter-click="play-vigil-squadron-news">Play on itch.io</a></p></article>
         <article class="item"><span class="tag">Dead Harbor</span><h3>Devlog 04: raids get tactical</h3><p>Five raid locations, cover, sneaking and reloading, plus the Foreman's office. <a href="https://youtu.be/r-EodD2_nog" target="_blank" rel="noopener" data-goatcounter-click="watch-dead-harbor-devlog-04-news">Watch on YouTube</a></p></article>
-        <article class="item"><span class="tag">Mistwatch</span><h3>v0.1: The First Night</h3><p>A tutorial night, fresh pixel art and new music. <a href="https://majadu5.itch.io/mistwatch" target="_blank" rel="noopener" data-goatcounter-click="play-mistwatch-news">Play on itch.io</a></p></article>
         <article class="item"><span class="tag">Crown &amp; Dagger</span><h3>v1.1.1: goals worth chasing</h3><p>A chain of nine goals with rewards, the Great Enemy on turn 30 and three endings. <a href="https://majadu5.itch.io/crowndagger" target="_blank" rel="noopener" data-goatcounter-click="play-crown-dagger-news">Play on itch.io</a></p></article>
       </div>
     </div>
