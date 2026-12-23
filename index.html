@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Majadu5Games: dark little games you can play in your browser</title>
-<meta name="claude:search" content="Studio website for the indie game studio Majadu5Games. A dark, single-page hub that shows the studio games Mistwatch, Crown &amp; Dagger, Dead Harbor and Vigil Squadron with play links, an email wishlist where you pick your games, a video section for the Foreman mascot, an about section and links to X, YouTube and itch.io.">
-<meta name="description" content="Majadu5Games is a small indie studio making moody, story-driven games you can play right in your browser. Mistwatch, Crown & Dagger, Dead Harbor and more.">
+<meta name="claude:search" content="Studio website for the indie game studio Majadu5Games. A dark, single-page hub that shows the studio games Nine Glasses, Mistwatch, Crown &amp; Dagger, Dead Harbor and Vigil Squadron with play links, an email wishlist where you pick your games, a video section for the Foreman mascot, an about section and links to X, YouTube and itch.io.">
+<meta name="description" content="Majadu5Games is a small indie studio making moody, story-driven games you can play right in your browser. Nine Glasses, Mistwatch, Crown & Dagger, Dead Harbor and more.">
 <meta name="theme-color" content="#0E1013">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -71,6 +71,8 @@ section{padding:100px 0}
 .games{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
 .game{background:var(--slate);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
 .game:hover{transform:translateY(-4px);border-color:rgba(217,130,43,.4);box-shadow:0 24px 60px -30px rgba(217,130,43,.35)}
+.game.wide{grid-column:1/-1}
+@media (min-width:861px){.game.wide{display:grid;grid-template-columns:1.25fr 1fr}.game.wide .art{height:100%}}
 .game .art{position:relative;aspect-ratio:16/9;background:#0b0d10;overflow:hidden}
 .game .art img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .game:hover .art img{transform:scale(1.04)}
@@ -234,6 +236,18 @@ footer img{height:26px;width:auto;opacity:.8}
       </div>
       <div class="games">
 
+        <article class="game wide">
+          <div class="art"><img src="nine-glasses.jpg" alt="Nine Glasses: the Foreman sits behind nine glasses of vodka, one of them glowing gold and one green"><span class="badge live">New: prototype out now</span></div>
+          <div class="body">
+            <h3>Nine Glasses</h3>
+            <div class="genre">Turn-based · Push your luck · Pixel art</div>
+            <p>Nine glasses of vodka. Some are bad. Drink one yourself, or push it across the table to the Foreman. Win a table and the pot doubles: walk out with the money, or stay and meet worse company. Nine tables, four opponents who all cheat, and a table of the day with the same glasses for everybody. On desktop and on your phone.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://majadu5.itch.io/nine-glasses" target="_blank" rel="noopener" data-goatcounter-click="play-nine-glasses-games">Play free</a>
+            </div>
+          </div>
+        </article>
+
         <article class="game">
           <div class="art"><img src="mistwatch-3d.jpg" alt="Mistwatch: a sailing ship passes the lighthouse of Saltmere Island at night" loading="lazy"><span class="badge live">v0.3 out now</span></div>
           <div class="body">
@@ -328,12 +342,12 @@ footer img{height:26px;width:auto;opacity:.8}
         <p>What changed in the harbour, the court, the lighthouse and the stars this month.</p>
       </div>
       <div class="news-list">
+        <article class="item"><span class="tag">Nine Glasses</span><h3>New game: Nine Glasses</h3><p>Nine glasses of vodka, some of them poisoned, and the Foreman on the other side of the table. Free, in your browser. <a href="https://majadu5.itch.io/nine-glasses" target="_blank" rel="noopener" data-goatcounter-click="play-nine-glasses-news">Play on itch.io</a></p></article>
         <article class="item"><span class="tag">Vigil Squadron</span><h3>v0.6: now in 3D</h3><p>Every ship, the carrier, the crew and the Choir rebuilt in 3D, with two cameras and cinematic scenes. Still free, still in your browser. <a href="https://majadu5.itch.io/vigil" target="_blank" rel="noopener" data-goatcounter-click="play-vigil-squadron-news">Play on itch.io</a> or <a href="https://youtu.be/ew6mgn7fRHw" target="_blank" rel="noopener" data-goatcounter-click="watch-vigil-squadron-trailer-news">watch the trailer</a></p></article>
         <article class="item"><span class="tag">Mistwatch</span><h3>v0.3: now in 3D</h3><p>The whole game has moved from pixels to 3D: rolling seas, a harbour town, new ships and cinematic scenes. Still free, still in your browser. <a href="https://majadu5.itch.io/mistwatch" target="_blank" rel="noopener" data-goatcounter-click="play-mistwatch-news">Play on itch.io</a> or <a href="https://youtu.be/gaKgwzIAX3U" target="_blank" rel="noopener" data-goatcounter-click="watch-mistwatch-trailer-news">watch the trailer</a></p></article>
         <article class="item"><span class="tag">Studio</span><h3>Wishlist our games</h3><p>Pick your favourites, leave your email, and we will write when a game comes out or gets a big update. <a href="#wishlist" data-goatcounter-click="wishlist-news">Pick your games</a></p></article>
         <article class="item"><span class="tag">Dead Harbor</span><h3>Talk to the Foreman</h3><p>The Foreman now answers back. Ask him about the games, the fog, his late wife or the price of boots. Free, in your browser. <a href="foreman.html">Start chatting</a></p></article>
         <article class="item"><span class="tag">Dead Harbor</span><h3>Devlog 04: raids get tactical</h3><p>Five raid locations, cover, sneaking and reloading, plus the Foreman's office. <a href="https://youtu.be/r-EodD2_nog" target="_blank" rel="noopener" data-goatcounter-click="watch-dead-harbor-devlog-04-news">Watch on YouTube</a></p></article>
-        <article class="item"><span class="tag">Crown &amp; Dagger</span><h3>v1.1.1: goals worth chasing</h3><p>A chain of nine goals with rewards, the Great Enemy on turn 30 and three endings. <a href="https://majadu5.itch.io/crowndagger" target="_blank" rel="noopener" data-goatcounter-click="play-crown-dagger-news">Play on itch.io</a></p></article>
       </div>
     </div>
   </section>
