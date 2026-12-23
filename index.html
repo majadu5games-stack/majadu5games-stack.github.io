@@ -35,10 +35,15 @@ img{display:block;max-width:100%}
 /* nav */
 header.nav{position:sticky;top:0;z-index:20;background:rgba(14,16,19,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+header.nav .logo{flex-shrink:0}
 header.nav .logo img{height:34px;width:auto}
-header.nav nav{display:flex;gap:28px}
+header.nav nav{display:flex;align-items:center;gap:28px}
 header.nav nav a{text-decoration:none;font-family:var(--head);font-weight:500;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mist);transition:color .2s}
 header.nav nav a:hover{color:var(--bone)}
+header.nav nav a.nav-donate{background:var(--glow);color:#0E1013;font-weight:700;padding:8px 14px;border-radius:6px}
+header.nav nav a.nav-donate:hover{background:#e8913a;color:#0E1013}
+@media (max-width:480px){header.nav nav a.hide-xs{display:none}}
+@media (max-width:350px){header.nav nav a.hide-xxs{display:none}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding:120px 0 110px;border-bottom:1px solid var(--line)}
@@ -185,6 +190,8 @@ footer img{height:26px;width:auto;opacity:.8}
   header.nav nav{gap:12px}
   header.nav nav a{font-size:12px;letter-spacing:.04em}
   header.nav nav a.hide-sm{display:none}
+  header.nav nav a.nav-donate{padding:6px 9px}
+  header.nav .logo img{height:28px}
   .games,.foreman .grid,.about .grid,.news-list{grid-template-columns:1fr}
   .foreman .grid,.about .grid{gap:40px}
   .channels{grid-template-columns:1fr}
@@ -204,11 +211,12 @@ footer img{height:26px;width:auto;opacity:.8}
     <a class="logo" href="#top" aria-label="Majadu5Games home"><img src="logo.svg" alt="Majadu5Games"></a>
     <nav>
       <a href="#games">Games</a>
-      <a href="#news">News</a>
+      <a href="#news" class="hide-xxs">News</a>
       <a href="foreman.html">Chat</a>
       <a href="#foreman" class="hide-sm">Dead Harbor</a>
       <a href="#about" class="hide-sm">Studio</a>
-      <a href="#follow">Follow</a>
+      <a href="#follow" class="hide-xs">Follow</a>
+      <a class="nav-donate" href="https://www.paypal.com/donate/?hosted_button_id=63DFNBSRV2D8A" target="_blank" rel="noopener" data-goatcounter-click="donate-paypal-nav">Donate</a>
     </nav>
   </div>
 </header>
