@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crown &amp; Dagger | Majadu5Games</title>
+<meta name="description" content="The king is dead, and one of your three councillors killed him.">
+<meta property="og:title" content="Crown &amp; Dagger">
+<meta property="og:description" content="The king is dead, and one of your three councillors killed him.">
+<meta property="og:image" content="https://majadu5games-stack.github.io/crown-dagger-2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1013">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Silkscreen&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1013; --slate:#1B1F24; --slate-2:#232830; --mist:#8A929B; --bone:#E9E4D8;
+  --glow:#D9822B; --glow-deep:#B4621A; --line:rgba(233,228,216,.09);
+  --head:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --pixel:"Silkscreen",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(14,16,19,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+header.nav .logo{flex-shrink:0}
+header.nav .logo img{height:34px;width:auto}
+header.nav nav{display:flex;align-items:center;gap:28px}
+header.nav nav a{text-decoration:none;font-family:var(--head);font-weight:500;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mist);transition:color .2s}
+header.nav nav a:hover{color:var(--bone)}
+header.nav nav a.nav-donate{background:var(--glow);color:#0E1013;font-weight:700;padding:8px 14px;border-radius:6px}
+header.nav nav a.nav-donate:hover{background:#e8913a;color:#0E1013}
+@media (max-width:480px){header.nav nav a.hide-xs{display:none}}
+@media (max-width:350px){header.nav nav a.hide-xxs{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:120px 0 110px;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 70% at 85% 30%,rgba(217,130,43,.13),transparent 70%),
+  radial-gradient(50% 60% at 10% 90%,rgba(138,146,155,.10),transparent 70%)}
+.tally{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:420px;opacity:.10;pointer-events:none}
+.fog{position:absolute;left:-20%;right:-20%;bottom:-40px;height:220px;background:radial-gradient(50% 60% at 50% 100%,rgba(138,146,155,.16),transparent 70%);animation:drift 18s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.hero .wrap{position:relative}
+.eyebrow{font-family:var(--pixel);font-size:13px;letter-spacing:.2em;color:var(--glow);text-transform:uppercase}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(42px,6.4vw,84px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 24px;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--glow)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#c9c4b8;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:6px;font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--glow);color:var(--ink)}
+.btn-primary:hover{background:#e8913a}
+.btn-ghost{border:1px solid rgba(233,228,216,.25);color:var(--bone)}
+.btn-ghost:hover{border-color:var(--bone)}
+
+/* section heads */
+section{padding:100px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:44px}
+.sec-head h2{font-family:var(--head);font-weight:700;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.01em;line-height:1.1}
+.sec-head p{color:var(--mist);max-width:44ch}
+
+/* games */
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.game{background:var(--slate);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
+.game:hover{transform:translateY(-4px);border-color:rgba(217,130,43,.4);box-shadow:0 24px 60px -30px rgba(217,130,43,.35)}
+.game.wide{grid-column:1/-1}
+@media (min-width:861px){.game.wide{display:grid;grid-template-columns:1.25fr 1fr}.game.wide .art{height:100%}}
+.game .art{position:relative;aspect-ratio:16/9;background:#0b0d10;overflow:hidden}
+.game .art img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.game:hover .art img{transform:scale(1.04)}
+.badge{position:absolute;bottom:14px;right:14px;font-family:var(--pixel);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:4px;background:rgba(14,16,19,.85);border:1px solid var(--line)}
+.badge.live{color:#9fdc8a;border-color:rgba(159,220,138,.35)}
+.badge.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9fdc8a;margin-right:8px;vertical-align:1px;box-shadow:0 0 8px #9fdc8a}
+.badge.soon{color:var(--glow);border-color:rgba(217,130,43,.4)}
+.badge.dev{color:var(--mist)}
+.game .body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+.game h3{font-family:var(--head);font-weight:700;font-size:26px;letter-spacing:.01em}
+.genre{font-size:13px;color:var(--glow);letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin:4px 0 12px}
+.game p{color:#bdb8ad;font-size:16px}
+.game .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
+.game .btn{padding:11px 18px;font-size:13px}
+
+/* wishlist */
+.wishlist{padding-top:0;scroll-margin-top:100px}
+.wish-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border:1px solid rgba(217,130,43,.35);border-radius:12px;overflow:hidden;background:var(--slate)}
+.wish-box form{display:contents}
+.picks{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:24px;border:0;background:var(--ink);align-content:center}
+.picks legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pick{position:relative;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;transition:border-color .2s}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.pick img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.55;transition:opacity .2s}
+.pick span{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;font-family:var(--head);font-weight:700;font-size:15px;line-height:1.2;color:var(--mist);background:var(--slate)}
+.pick:hover{border-color:rgba(217,130,43,.5)}
+.pick:has(input:checked){border-color:var(--glow)}
+.pick:has(input:checked) img{opacity:1}
+.pick:has(input:checked) span{color:var(--bone)}
+.pick:has(input:checked) .heart{fill:var(--glow);stroke:var(--glow)}
+.pick:has(input:focus-visible){outline:2px solid var(--bone);outline-offset:2px}
+.wish-box .text{padding:44px}
+.wish-box h2{font-family:var(--head);font-weight:700;font-size:clamp(28px,3.2vw,40px);line-height:1.1;letter-spacing:-.01em;margin:12px 0}
+.wish-box p{color:#bdb8ad}
+.wish-row{display:flex;gap:10px;margin:24px 0 14px}
+.wish-row input{flex:1;min-width:0;padding:13px 16px;border-radius:6px;border:1px solid rgba(233,228,216,.25);background:var(--ink);color:var(--bone);font:16px var(--body)}
+.wish-row input::placeholder{color:var(--mist)}
+.wish-row input:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.wish-row button{border:0;cursor:pointer;white-space:nowrap}
+.wish-row button:disabled{opacity:.6;cursor:wait;transform:none}
+.wish-box .fine{font-size:14px;color:var(--mist)}
+.wish-msg{font-weight:600;margin-top:12px}
+.wish-msg:empty{display:none}
+.wish-box .wish-msg{color:var(--bone)}
+.wish-box .wish-msg.err{color:#f0997b}
+.heart{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;flex:none}
+.wished .heart{fill:currentColor}
+@media (max-width:860px){.wish-box{grid-template-columns:minmax(0,1fr)}.picks{padding:16px;gap:10px}.wish-box .text{padding:28px 24px}}
+@media (max-width:520px){.wish-row{flex-direction:column}.wish-row button{justify-content:center}}
+
+/* news */
+.news{padding-top:0}
+.news-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.news .item{padding:24px;border:1px solid var(--line);border-left:3px solid var(--glow);border-radius:10px;background:var(--slate)}
+.news .tag{font-family:var(--pixel);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--glow)}
+.news h3{font-family:var(--head);font-size:19px;margin:10px 0 8px;line-height:1.25}
+.news p{color:var(--mist);font-size:15px}
+.news a{color:var(--bone)}
+@media (max-width:1100px){.news-list{grid-template-columns:repeat(2,1fr)}}
+
+/* foreman */
+.foreman{background:linear-gradient(180deg,var(--ink),#121519 40%,var(--ink));border-block:1px solid var(--line)}
+.foreman .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.quote{font-family:var(--head);font-size:clamp(24px,2.6vw,32px);line-height:1.3;font-weight:500}
+.quote::before{content:"\201C";display:block;font-size:90px;line-height:.6;color:var(--glow);margin-bottom:10px}
+.who{margin-top:20px;color:var(--mist);font-size:15px}
+.who b{color:var(--bone);font-weight:600}
+.video{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b0d10 url(foreman-short.jpg) center/cover;cursor:pointer}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,16,19,.35);transition:background .2s;border:0;color:inherit;font:inherit;cursor:pointer;width:100%}
+.video:hover .play{background:rgba(14,16,19,.15)}
+.play span{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 10px rgba(217,130,43,.18)}
+.play svg{margin-left:6px}
+.video small{position:absolute;left:16px;bottom:14px;font-family:var(--pixel);font-size:11px;letter-spacing:.14em;color:var(--bone);text-transform:uppercase}
+
+/* about */
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.about h2{font-family:var(--head);font-weight:700;font-size:clamp(30px,3.6vw,44px);line-height:1.1;margin-bottom:20px}
+.about p{color:#bdb8ad;margin-bottom:16px}
+.pillars{display:grid;gap:18px}
+.pillar{display:flex;gap:18px;padding:22px 24px;border:1px solid var(--line);border-radius:10px;background:var(--slate)}
+.pillar .n{font-family:var(--pixel);color:var(--glow);font-size:14px;padding-top:3px}
+.pillar h4{font-family:var(--head);font-size:18px;margin-bottom:4px}
+.pillar p{margin:0;font-size:15px;color:var(--mist)}
+
+/* follow */
+.follow{text-align:center;border-top:1px solid var(--line)}
+.follow h2{font-family:var(--head);font-weight:700;font-size:clamp(30px,3.6vw,44px);margin-bottom:12px}
+.follow p{color:var(--mist);margin-bottom:40px}
+.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin-inline:auto}
+.channel{display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 20px;border:1px solid var(--line);border-radius:10px;background:var(--slate);text-decoration:none;transition:border-color .2s,transform .2s}
+.channel:hover{border-color:var(--glow);transform:translateY(-3px)}
+.channel svg{width:34px;height:34px;fill:var(--bone)}
+.channel b{font-family:var(--head);font-size:19px}
+.channel span{font-size:14px;color:var(--mist)}
+
+/* support */
+.support{padding:0 0 100px}
+.support-box{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:40px 44px;border:1px solid rgba(217,130,43,.35);border-radius:12px;background:linear-gradient(135deg,var(--slate),#20180f)}
+.support-box h2{font-family:var(--head);font-weight:700;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:10px 0 12px}
+.support-box p{color:#bdb8ad;max-width:60ch}
+.support-box .btn{white-space:nowrap}
+@media (max-width:860px){.support-box{flex-direction:column;align-items:flex-start;padding:30px 24px}}
+
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mist);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:26px;width:auto;opacity:.8}
+
+@media (max-width:860px){
+  header.nav nav{gap:12px}
+  header.nav nav a{font-size:12px;letter-spacing:.04em}
+  header.nav nav a.hide-sm{display:none}
+  header.nav nav a.nav-donate{padding:6px 9px}
+  header.nav .logo img{height:28px}
+  .games,.foreman .grid,.about .grid,.news-list{grid-template-columns:1fr}
+  .foreman .grid,.about .grid{gap:40px}
+  .channels{grid-template-columns:1fr}
+  .sec-head{flex-direction:column;align-items:start}
+  .tally{display:none}
+  .badge{font-size:10px;padding:4px 8px;bottom:10px;right:10px}
+  section{padding:72px 0}
+  .hero{padding:80px 0 76px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.page{padding:56px 0 90px}
+.back{font-family:var(--head);font-size:14px;color:var(--mist);text-decoration:none;text-transform:uppercase;letter-spacing:.06em}
+.page h1{font-family:var(--head);font-size:clamp(36px,6vw,64px);line-height:1.05;margin:18px 0 8px}
+.page h2{font-family:var(--head);font-size:26px;margin:48px 0 18px}
+.page .genre{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--glow)}
+.key{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin-top:28px}
+.cols{display:grid;grid-template-columns:3fr 2fr;gap:40px;margin-top:32px}
+.cols p{margin-bottom:14px;color:#bdb8ad}.cols p.lead{color:var(--bone);font-size:21px}
+.cols ul{padding-left:20px;color:#bdb8ad}
+.facts{background:var(--slate);border:1px solid var(--line);border-radius:10px;padding:22px 24px;align-self:start}
+.facts dt{font-family:var(--pixel);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--glow);margin-top:14px}
+.facts dt:first-child{margin-top:0}
+.page .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.shots a{display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#0b0d10}
+.shots img{width:100%;height:100%;object-fit:contain}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;margin:auto}
+dialog::backdrop{background:rgba(5,6,8,.92)}
+dialog img{max-width:96vw;max-height:94vh}
+.others{display:flex;flex-wrap:wrap;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--pixel);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--glow)}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}table{font-size:14px}th,td{padding:10px 6px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./#top" aria-label="Majadu5Games home"><img src="logo.svg" alt="Majadu5Games"></a>
+    <nav>
+      <a href="./#games">Games</a>
+      <a href="./#news" class="hide-xxs">News</a>
+      <a href="foreman.html">Chat</a>
+      <a href="./#foreman" class="hide-sm">Dead Harbor</a>
+      <a href="./#about" class="hide-sm">Studio</a>
+      <a href="./#follow" class="hide-xs">Follow</a>
+      <a class="nav-donate" href="https://www.paypal.com/donate/?hosted_button_id=63DFNBSRV2D8A" target="_blank" rel="noopener" data-goatcounter-click="donate-paypal-nav">Donate</a>
+    </nav>
+  </div>
+</header>
+<main class="page"><div class="wrap">
+<a class="back" href="./#games">&larr; All games</a>
+<h1>Crown &amp; Dagger</h1>
+<div class="genre">Kingdom strategy · Court intrigue · Siege · 2.0 out now</div>
+<img class="key" src="crown-dagger-2.jpg" alt="Crown &amp; Dagger key art">
+<div class="actions"><a class="btn btn-primary" href="https://majadu5.itch.io/crowndagger" target="_blank" rel="noopener" data-goatcounter-click="play-crown-dagger-page">Play free demo</a><a class="btn btn-ghost" href="https://apps.microsoft.com/detail/9NK3H154H4SJ" target="_blank" rel="noopener" data-goatcounter-click="store-crown-dagger-page">Microsoft Store</a><a class="btn btn-ghost" href="https://www.youtube.com/shorts/uyxblfp1oAk" target="_blank" rel="noopener" data-goatcounter-click="watch-crown-dagger-page">Watch Short</a></div>
+<div class="cols"><div>
+<p class="lead">The king is dead, and one of your three councillors killed him.</p>
+<p>A warlord is camped across a freezing river. You have thirty days on the throne. Hear your subjects and decide who gets the last of the gold. Every choice costs you something, and most of them come back days later.</p><p>When the doors close, the evening is yours: build your city, raise an army, or ride out into the snow with men you picked yourself. Then, on day 30, hold the city.</p>
+<ul><li>30 days, and the murderer is drawn again for every new reign</li><li>Five ways the siege can end, and one of them is peace</li><li>Eight buildings to raise and improve</li><li>Night rides and turn-based battles</li></ul>
+</div>
+<dl class="facts"><dt>Developer</dt><dd>Majadu5Games</dd><dt>Status</dt><dd>2.0 out now</dd><dt>Platform</dt><dd>Windows (Microsoft Store). Demo in the browser.</dd><dt>Price</dt><dd>Free demo (days 1 to 10), paid full game</dd><dt>Language</dt><dd>English</dd></dl>
+</div>
+<h2>Screenshots</h2>
+<div class="shots"><a href="media/crown-dagger/1.jpg"><img src="media/crown-dagger/1-s.jpg" alt="Crown &amp; Dagger screenshot 1" loading="lazy"></a><a href="media/crown-dagger/2.jpg"><img src="media/crown-dagger/2-s.jpg" alt="Crown &amp; Dagger screenshot 2" loading="lazy"></a><a href="media/crown-dagger/3.jpg"><img src="media/crown-dagger/3-s.jpg" alt="Crown &amp; Dagger screenshot 3" loading="lazy"></a><a href="media/crown-dagger/4.jpg"><img src="media/crown-dagger/4-s.jpg" alt="Crown &amp; Dagger screenshot 4" loading="lazy"></a><a href="media/crown-dagger/5.jpg"><img src="media/crown-dagger/5-s.jpg" alt="Crown &amp; Dagger screenshot 5" loading="lazy"></a><a href="media/crown-dagger/6.jpg"><img src="media/crown-dagger/6-s.jpg" alt="Crown &amp; Dagger screenshot 6" loading="lazy"></a><a href="media/crown-dagger/7.jpg"><img src="media/crown-dagger/7-s.jpg" alt="Crown &amp; Dagger screenshot 7" loading="lazy"></a></div>
+<div class="actions"><a class="btn btn-ghost" href="press/crown-dagger-screenshots.zip" download data-goatcounter-click="download-crown-dagger-screenshots">Download screenshots (zip)</a></div>
+<h2>More games</h2>
+<div class="others"><a class="btn btn-ghost" href="under-the-bed.html">Under the Bed</a><a class="btn btn-ghost" href="crab-pit.html">Crab Pit</a><a class="btn btn-ghost" href="nine-glasses.html">Nine Glasses</a><a class="btn btn-ghost" href="mistwatch.html">Mistwatch</a><a class="btn btn-ghost" href="vigil-squadron.html">Vigil Squadron</a><a class="btn btn-ghost" href="dead-harbor.html">Dead Harbor</a></div>
+</div></main>
+<footer>
+  <div class="wrap">
+    <img src="logo.svg" alt="Majadu5Games">
+    <span><a href="press.html" style="color:inherit;margin-right:18px">Press kit</a><a href="./#support" style="color:inherit;margin-right:18px">Support us</a>&copy; <span id="yr">2026</span> Majadu5Games. Made in the fog.</span>
+  </div>
+</footer>
+<dialog id="box"><img alt=""></dialog>
+<script>
+(function(){var box=document.getElementById('box'),img=box.querySelector('img');
+document.querySelectorAll('.shots a').forEach(function(a){a.addEventListener('click',function(e){if(!box.showModal)return;e.preventDefault();img.src=a.href;img.alt=a.querySelector('img').alt;box.showModal()})});
+box.addEventListener('click',function(){box.close()})})();
+</script>
+<script data-goatcounter="https://majadu5games.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
