@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Majadu5Games: dark little games you can play in your browser</title>
-<meta name="claude:search" content="Studio website for the indie game studio Majadu5Games. A dark, single-page hub that shows the studio games Under the Bed, Crab Pit, Nine Glasses, Mistwatch, Crown &amp; Dagger, Dead Harbor and Vigil Squadron with play links, an email wishlist where you pick your games, a video section for the Foreman mascot, an about section and links to X, YouTube and itch.io.">
+<meta name="claude:search" content="Studio website for the indie game studio Majadu5Games. A dark, single-page hub that shows the studio games Under the Bed, Crab Pit, Nine Glasses, Mistwatch, Crown &amp; Dagger, Dead Harbor and Vigil Squadron with play links, an email wishlist where you pick your games, a video section for the Foreman mascot, an about section and links to X, YouTube, TikTok and itch.io.">
 <meta name="description" content="Majadu5Games is a small indie studio making moody, story-driven games you can play right in your browser. Crab Pit, Nine Glasses, Mistwatch, Crown & Dagger, Dead Harbor and more.">
 <meta name="theme-color" content="#0E1013">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -167,7 +167,8 @@ section{padding:100px 0}
 .follow{text-align:center;border-top:1px solid var(--line)}
 .follow h2{font-family:var(--head);font-weight:700;font-size:clamp(30px,3.6vw,44px);margin-bottom:12px}
 .follow p{color:var(--mist);margin-bottom:40px}
-.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin-inline:auto}
+.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px;margin-inline:auto}
+@media (max-width:860px){.channels{grid-template-columns:repeat(2,1fr)}}
 .channel{display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 20px;border:1px solid var(--line);border-radius:10px;background:var(--slate);text-decoration:none;transition:border-color .2s,transform .2s}
 .channel:hover{border-color:var(--glow);transform:translateY(-3px)}
 .channel svg{width:34px;height:34px;fill:var(--bone)}
@@ -431,7 +432,7 @@ footer img{height:26px;width:auto;opacity:.8}
         <div class="eyebrow">The studio</div>
         <h2 style="margin-top:14px">Small studio, long nights.</h2>
         <p>Majadu5Games is an independent studio building games that you can start in seconds and still think about the next day. We like fog, lamplight, dry humour and hard choices.</p>
-        <p>Everything we make runs in the browser, so you can play on your laptop at home or on your phone on the train. We build in the open: follow along on X and YouTube to see each game take shape.</p>
+        <p>Everything we make runs in the browser, so you can play on your laptop at home or on your phone on the train. We build in the open: follow along on X, YouTube and TikTok to see each game take shape.</p>
       </div>
       <div class="pillars">
         <div class="pillar"><span class="n">01</span><div><h4>Play in your browser</h4><p>No downloads, no launchers, no accounts. Click and play.</p></div></div>
@@ -453,6 +454,10 @@ footer img{height:26px;width:auto;opacity:.8}
         <a class="channel" href="https://www.youtube.com/@Majadu5Games" target="_blank" rel="noopener" data-goatcounter-click="youtube-profile-follow">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
           <b>YouTube</b><span>Shorts and trailers</span>
+        </a>
+        <a class="channel" href="https://www.tiktok.com/@majadu5games" target="_blank" rel="noopener" data-goatcounter-click="tiktok-profile-follow">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 0h4c.1 1.6.6 3.1 1.8 4.2 1.1 1.1 2.7 1.6 4.2 1.8v4c-1.400 0-2.9-.4-4.2-1-.6-.3-1.100-.6-1.600-.9 0 2.900 0 5.800 0 8.800-.1 1.400-.5 2.800-1.300 3.900-1.300 1.900-3.600 3.200-5.900 3.200-1.400.1-2.9-.3-4.100-1-2-1.200-3.400-3.400-3.600-5.700 0-.5 0-1 0-1.500.2-1.900 1.100-3.700 2.6-5 1.7-1.400 4-2.100 6.100-1.700 0 1.5 0 3 0 4.400-1-.3-2.100-.2-3 .4-.6.4-1.100 1-1.400 1.700-.2.5-.2 1.100-.1 1.700.2 1.600 1.8 3 3.500 2.9 1.100 0 2.2-.7 2.800-1.600.2-.3.4-.7.4-1.100.1-1.800.1-3.6.1-5.4 0-4 0-8 0-12z"/></svg>
+          <b>TikTok</b><span>@majadu5games</span>
         </a>
         <a class="channel" href="https://majadu5.itch.io" target="_blank" rel="noopener" data-goatcounter-click="itch-profile-follow">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.1 1.6C2.1 2.2.1 4.5 0 5.1v1c0 1.3 1.2 2.4 2.3 2.4 1.3 0 2.4-1.1 2.4-2.4 0 1.3 1.1 2.4 2.4 2.4s2.3-1.1 2.3-2.4c0 1.3 1.1 2.4 2.5 2.4h.1c1.4 0 2.5-1.1 2.5-2.4 0 1.3 1 2.4 2.3 2.4s2.4-1.1 2.4-2.4c0 1.3 1.1 2.4 2.4 2.4 1.1 0 2.3-1.1 2.3-2.4v-1c-.1-.6-2.1-2.9-3.1-3.5-3.1-.1-5.3-.1-8.8-.1S6.2 1.5 3.1 1.6zm6 6.1c-.6 1.1-1.8 1.5-2.6 1.5-.9 0-1.6-.3-2.2-.9C3.8 8.8 3.1 9.1 2.2 9.1h-.2c-.1 1.2-.1 2.4-.1 3.4v1.8c.1 3.8.4 4.9 1.9 5.7 1.6.9 5.7 1.4 8.1 1.4 2.5 0 6.6-.5 8.2-1.4 1.5-.8 1.8-1.9 1.9-5.7v-1.8c0-1-.1-2.2-.2-3.4h-.1c-.9 0-1.6-.3-2.1-.8-.6.6-1.4.9-2.2.9-.9 0-2-.4-2.6-1.5-.7 1.1-1.9 1.5-2.8 1.5s-2.1-.4-2.8-1.5zm-1.8 3.5c.9 0 1.7 0 2.7 1.1.8-.1 1.6-.1 2.5 0 1-1.1 1.8-1.1 2.7-1.1.4 0 2.2 0 3.4 3.5l1.3 4.9c1 3.6-.3 3.7-1.9 3.7-2.4-.1-3.7-1.8-3.7-3.5-1.3.2-2.9.3-4.3 0 0 1.7-1.3 3.4-3.7 3.5-1.6 0-2.9-.1-1.9-3.7l1.3-4.9c1.2-3.5 3-3.5 3.6-3.5zm4.7 2.9s-2.5 2.3-3 3.2l1.7-.1v1.4h2.7v-1.4l1.7.1c-.4-.9-3-3.2-3-3.2z"/></svg>
